@@ -1,5 +1,7 @@
 # difffold
 
+![difffold](assets/social-card.png)
+
 A Rust library that finds the differences between two texts or two trees, and writes patches that `git apply` accepts.
 
 ## Status
