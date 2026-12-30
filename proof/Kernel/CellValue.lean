@@ -32,7 +32,7 @@ theorem cell_value_spec (C : Ctx O inst) (o : O) (prev : kernel.Row) (v : alloc.
     (hvlen : v.length = j.val - plo.val)
     (hv : ∀ t < v.length, v.val[t]!.val = enc (C.g.P C.h C.tau.val i.val (plo.val + t)))
     (hnone : ∀ j' < plo.val, C.g.P C.h C.tau.val i.val j' = none) :
-    kernel.cell_value inst o prev v i j plo C.sa C.sb C.ra C.rb C.tau C.on c ⦃ r =>
+    kernel.cell_value inst o prev (alloc.vec.Vec.deref v) i j plo C.sa C.sb C.ra C.rb C.tau C.on c ⦃ r =>
       C.Inv r.2.1 ∧
       r.1.val ≤ INFn + 2 ^ 27 ∧
       (if r.1.val + C.h i.val j.val ≤ C.tau.val then r.1.val else INFn) =

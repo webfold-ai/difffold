@@ -538,7 +538,7 @@ def ted.umax (x : Std.Usize) (y : Std.Usize) : Result Std.Usize := do
   else ok y
 
 /-- [difffold_lines_extract::ted::bidx]:
-    Source: '../../src/ted.rs', lines 409:0-411:1 -/
+    Source: '../../src/ted.rs', lines 411:0-413:1 -/
 def ted.bidx
   (w : Std.Usize) (t : Std.Usize) (x : Std.Usize) (y : Std.Usize) :
   Result Std.Usize
@@ -549,14 +549,14 @@ def ted.bidx
   i + i2
 
 /-- [difffold_lines_extract::ted::adiff]:
-    Source: '../../src/ted.rs', lines 381:0-387:1 -/
+    Source: '../../src/ted.rs', lines 382:0-388:1 -/
 def ted.adiff (x : Std.Usize) (y : Std.Usize) : Result Std.Usize := do
   if x >= y
   then x - y
   else y - x
 
 /-- [difffold_lines_extract::ted::get_cell]:
-    Source: '../../src/ted.rs', lines 415:0-421:1 -/
+    Source: '../../src/ted.rs', lines 417:0-423:1 -/
 def ted.get_cell
   (fd : Slice Std.U32) (w : Std.Usize) (t : Std.Usize) (inf : Std.U32)
   (pp : Std.Usize) (qq : Std.Usize) :
@@ -569,7 +569,7 @@ def ted.get_cell
   else ok inf
 
 /-- [difffold_lines_extract::ted::min32]:
-    Source: '../../src/ted.rs', lines 399:0-405:1 -/
+    Source: '../../src/ted.rs', lines 401:0-407:1 -/
 def ted.min32 (x : Std.U32) (y : Std.U32) : Result Std.U32 := do
   if x <= y
   then ok x
@@ -610,7 +610,7 @@ def ted.relabel_cost
     else ok 2#u32
 
 /-- [difffold_lines_extract::ted::fill_window]: loop body 0:
-    Source: '../../src/ted.rs', lines 496:4-499:5 -/
+    Source: '../../src/ted.rs', lines 499:4-502:5 -/
 @[rust_loop_body]
 def ted.fill_window_loop0.body
   (t : Std.Usize) (w : Std.Usize) (lim_q : Std.Usize) (fd : Slice Std.U32)
@@ -628,7 +628,7 @@ def ted.fill_window_loop0.body
   else ok (done (fd, q))
 
 /-- [difffold_lines_extract::ted::fill_window]: loop 0:
-    Source: '../../src/ted.rs', lines 496:4-499:5 -/
+    Source: '../../src/ted.rs', lines 499:4-502:5 -/
 @[rust_loop]
 def ted.fill_window_loop0
   (fd : Slice Std.U32) (t : Std.Usize) (w : Std.Usize) (lim_q : Std.Usize)
@@ -640,7 +640,7 @@ def ted.fill_window_loop0
     (fd, q)
 
 /-- [difffold_lines_extract::ted::fill_window]: loop body 1:
-    Source: '../../src/ted.rs', lines 502:4-505:5 -/
+    Source: '../../src/ted.rs', lines 505:4-508:5 -/
 @[rust_loop_body]
 def ted.fill_window_loop1.body
   (t : Std.Usize) (w : Std.Usize) (lim_p : Std.Usize) (fd : Slice Std.U32)
@@ -657,7 +657,7 @@ def ted.fill_window_loop1.body
   else ok (done fd)
 
 /-- [difffold_lines_extract::ted::fill_window]: loop 1:
-    Source: '../../src/ted.rs', lines 502:4-505:5 -/
+    Source: '../../src/ted.rs', lines 505:4-508:5 -/
 @[rust_loop]
 def ted.fill_window_loop1
   (fd : Slice Std.U32) (t : Std.Usize) (w : Std.Usize) (lim_p : Std.Usize)
@@ -669,7 +669,7 @@ def ted.fill_window_loop1
     (fd, p)
 
 /-- [difffold_lines_extract::ted::fill_window]: loop body 3:
-    Source: '../../src/ted.rs', lines 514:8-540:9 -/
+    Source: '../../src/ted.rs', lines 517:8-543:9 -/
 @[rust_loop_body]
 def ted.fill_window_loop2_loop0.body
   (v : alloc.vec.Vec Std.U32) (v1 : alloc.vec.Vec Std.U32)
@@ -766,7 +766,7 @@ def ted.fill_window_loop2_loop0.body
   else ok (done (td, fd, st, q, row_min))
 
 /-- [difffold_lines_extract::ted::fill_window]: loop 3:
-    Source: '../../src/ted.rs', lines 514:8-540:9 -/
+    Source: '../../src/ted.rs', lines 517:8-543:9 -/
 @[rust_loop]
 def ted.fill_window_loop2_loop0
   (v : alloc.vec.Vec Std.U32) (v1 : alloc.vec.Vec Std.U32)
@@ -787,7 +787,7 @@ def ted.fill_window_loop2_loop0
     (td, fd, st, q, row_min)
 
 /-- [difffold_lines_extract::ted::fill_window]: loop body 2:
-    Source: '../../src/ted.rs', lines 507:4-546:1 -/
+    Source: '../../src/ted.rs', lines 510:4-549:1 -/
 @[rust_loop_body]
 def ted.fill_window_loop2.body
   (v : alloc.vec.Vec Std.U32) (v1 : alloc.vec.Vec Std.U32)
@@ -838,7 +838,7 @@ def ted.fill_window_loop2.body
   else ok (done (td, fd, st))
 
 /-- [difffold_lines_extract::ted::fill_window]: loop 2:
-    Source: '../../src/ted.rs', lines 507:4-546:1 -/
+    Source: '../../src/ted.rs', lines 510:4-549:1 -/
 @[rust_loop]
 def ted.fill_window_loop2
   (v : alloc.vec.Vec Std.U32) (v1 : alloc.vec.Vec Std.U32)
@@ -858,7 +858,7 @@ def ted.fill_window_loop2
     (td, fd, stop, st, q, p)
 
 /-- [difffold_lines_extract::ted::fill_window]:
-    Source: '../../src/ted.rs', lines 476:0-546:1 -/
+    Source: '../../src/ted.rs', lines 479:0-549:1 -/
 def ted.fill_window
   (a : ted.PostTree) (b : ted.PostTree) (td : Slice Std.U32)
   (fd : Slice Std.U32) (p : (Std.Usize × Std.Usize)) (tau : Std.U32)
@@ -895,7 +895,7 @@ def ted.fill_window
     1#usize
 
 /-- [difffold_lines_extract::ted::within_td]: loop body 1:
-    Source: '../../src/ted.rs', lines 449:8-459:9 -/
+    Source: '../../src/ted.rs', lines 451:8-461:9 -/
 @[rust_loop_body]
 def ted.within_td_loop0_loop0.body
   (v : alloc.vec.Vec Std.U32) (v1 : alloc.vec.Vec Std.U32)
@@ -946,7 +946,7 @@ def ted.within_td_loop0_loop0.body
   else ok (done (b.label, b.lml, b.keyroots, b.kids, b.kind, st, td, fd))
 
 /-- [difffold_lines_extract::ted::within_td]: loop 1:
-    Source: '../../src/ted.rs', lines 449:8-459:9 -/
+    Source: '../../src/ted.rs', lines 451:8-461:9 -/
 @[rust_loop]
 def ted.within_td_loop0_loop0
   (v : alloc.vec.Vec Std.U32) (v1 : alloc.vec.Vec Std.U32)
@@ -966,7 +966,7 @@ def ted.within_td_loop0_loop0
     (st, td, fd, ib)
 
 /-- [difffold_lines_extract::ted::within_td]: loop body 0:
-    Source: '../../src/ted.rs', lines 445:4-461:5 -/
+    Source: '../../src/ted.rs', lines 447:4-463:5 -/
 @[rust_loop_body]
 def ted.within_td_loop0.body
   (a : ted.PostTree) (tau : Std.U32) (t : Std.Usize) (b : ted.PostTree)
@@ -998,7 +998,7 @@ def ted.within_td_loop0.body
   else ok (done (st, td))
 
 /-- [difffold_lines_extract::ted::within_td]: loop 0:
-    Source: '../../src/ted.rs', lines 445:4-461:5 -/
+    Source: '../../src/ted.rs', lines 447:4-463:5 -/
 @[rust_loop]
 def ted.within_td_loop0
   (a : ted.PostTree) (b : ted.PostTree) (tau : Std.U32) (st : ted.Stats)
@@ -1012,7 +1012,7 @@ def ted.within_td_loop0
     (b, st, td, fd, ia)
 
 /-- [difffold_lines_extract::ted::within_td]:
-    Source: '../../src/ted.rs', lines 424:0-472:1 -/
+    Source: '../../src/ted.rs', lines 426:0-474:1 -/
 def ted.within_td
   (a : ted.PostTree) (b : ted.PostTree) (tau : Std.U32) (st : ted.Stats) :
   Result (((Option Std.U32) × (alloc.vec.Vec Std.U32)) × ted.Stats)
@@ -1316,21 +1316,21 @@ def ted.ted (a : ted.PostTree) (b : ted.PostTree) : Result Std.U32 := do
   ok i
 
 /-- [difffold_lines_extract::ted::eq32]:
-    Source: '../../src/ted.rs', lines 391:0-397:1 -/
+    Source: '../../src/ted.rs', lines 393:0-399:1 -/
 def ted.eq32 (x : Std.U32) (y : Std.U32) : Result Bool := do
   if x = y
   then ok true
   else ok false
 
 /-- [difffold_lines_extract::ted::Mapping]
-    Source: '../../src/ted.rs', lines 550:0-555:1
+    Source: '../../src/ted.rs', lines 553:0-558:1
     Visibility: public -/
 structure ted.Mapping where
   cost : Std.U32
   pairs : alloc.vec.Vec (Std.U32 × Std.U32)
 
 /-- [difffold_lines_extract::ted::push_slot]:
-    Source: '../../src/ted.rs', lines 658:0-666:1 -/
+    Source: '../../src/ted.rs', lines 661:0-669:1 -/
 def ted.push_slot
   (stack_i : alloc.vec.Vec Std.Usize) (stack_j : alloc.vec.Vec Std.Usize)
   (top : Std.Usize) (x : Std.Usize) (y : Std.Usize) :
@@ -1354,7 +1354,7 @@ def ted.push_slot
     ok (stack_i1, stack_j1)
 
 /-- [difffold_lines_extract::ted::choose_diag]:
-    Source: '../../src/ted.rs', lines 647:0-655:1 -/
+    Source: '../../src/ted.rs', lines 650:0-658:1 -/
 def ted.choose_diag
   (prefer_match : Bool) (diag_ok : Bool) (del_ok : Bool) (ins_ok : Bool) :
   Result Bool
@@ -1370,7 +1370,7 @@ def ted.choose_diag
        else ok (¬ ins_ok)
 
 /-- [difffold_lines_extract::ted::ins_test]:
-    Source: '../../src/ted.rs', lines 637:0-643:1 -/
+    Source: '../../src/ted.rs', lines 640:0-646:1 -/
 def ted.ins_test
   (fd : Slice Std.U32) (w : Std.Usize) (t : Std.Usize) (inf : Std.U32)
   (p : (Std.Usize × Std.Usize)) (v : Std.U32) :
@@ -1386,7 +1386,7 @@ def ted.ins_test
   else ok false
 
 /-- [difffold_lines_extract::ted::del_test]:
-    Source: '../../src/ted.rs', lines 628:0-634:1 -/
+    Source: '../../src/ted.rs', lines 631:0-637:1 -/
 def ted.del_test
   (fd : Slice Std.U32) (w : Std.Usize) (t : Std.Usize) (inf : Std.U32)
   (p : (Std.Usize × Std.Usize)) (v : Std.U32) :
@@ -1402,7 +1402,7 @@ def ted.del_test
   else ok false
 
 /-- [difffold_lines_extract::ted::diag_test]:
-    Source: '../../src/ted.rs', lines 599:0-625:1 -/
+    Source: '../../src/ted.rs', lines 602:0-628:1 -/
 def ted.diag_test
   (a : ted.PostTree) (b : ted.PostTree) (fd : Slice Std.U32)
   (td : Slice Std.U32) (w : Std.Usize) (t : Std.Usize) (inf : Std.U32)
@@ -1441,7 +1441,7 @@ def ted.diag_test
   else ok false
 
 /-- [difffold_lines_extract::ted::is_leaf_case]:
-    Source: '../../src/ted.rs', lines 589:0-595:1 -/
+    Source: '../../src/ted.rs', lines 592:0-598:1 -/
 def ted.is_leaf_case
   (p : Std.Usize) (q : Std.Usize) (lx : Std.Usize) (ly : Std.Usize)
   (li : Std.Usize) (lj : Std.Usize) :
@@ -1457,7 +1457,7 @@ def ted.is_leaf_case
   else ok false
 
 /-- [difffold_lines_extract::ted::traceback]: loop body 1:
-    Source: '../../src/ted.rs', lines 698:8-725:9 -/
+    Source: '../../src/ted.rs', lines 701:8-742:9 -/
 @[rust_loop_body]
 def ted.traceback_loop0_loop0.body
   (v : alloc.vec.Vec Std.U32) (v1 : alloc.vec.Vec Std.U32)
@@ -1535,7 +1535,7 @@ def ted.traceback_loop0_loop0.body
   else ok (done (to_b, stack_i, stack_j, top))
 
 /-- [difffold_lines_extract::ted::traceback]: loop 1:
-    Source: '../../src/ted.rs', lines 698:8-725:9 -/
+    Source: '../../src/ted.rs', lines 701:8-742:9 -/
 @[rust_loop]
 def ted.traceback_loop0_loop0
   (v : alloc.vec.Vec Std.U32) (v1 : alloc.vec.Vec Std.U32)
@@ -1558,7 +1558,7 @@ def ted.traceback_loop0_loop0
     (to_b, stack_i, stack_j, top, p, q)
 
 /-- [difffold_lines_extract::ted::traceback]: loop body 0:
-    Source: '../../src/ted.rs', lines 686:10-694:43 -/
+    Source: '../../src/ted.rs', lines 689:10-697:43 -/
 @[rust_loop_body]
 def ted.traceback_loop0.body
   (v : alloc.vec.Vec Std.U32) (v1 : alloc.vec.Vec Std.U32)
@@ -1614,7 +1614,7 @@ def ted.traceback_loop0.body
   else ok (done to_b)
 
 /-- [difffold_lines_extract::ted::traceback]: loop 0:
-    Source: '../../src/ted.rs', lines 686:10-694:43 -/
+    Source: '../../src/ted.rs', lines 689:10-697:43 -/
 @[rust_loop]
 def ted.traceback_loop0
   (v : alloc.vec.Vec Std.U32) (v1 : alloc.vec.Vec Std.U32)
@@ -1635,7 +1635,7 @@ def ted.traceback_loop0
     (st, td, to_b, stack_i, stack_j, top)
 
 /-- [difffold_lines_extract::ted::traceback]:
-    Source: '../../src/ted.rs', lines 672:0-728:1 -/
+    Source: '../../src/ted.rs', lines 675:0-745:1 -/
 def ted.traceback
   (a : ted.PostTree) (b : ted.PostTree) (cost : Std.U32) (prefer_match : Bool)
   :
@@ -1658,7 +1658,7 @@ def ted.traceback
     stack_i stack_j 1#usize
 
 /-- [difffold_lines_extract::ted::ted_mapping_with]: loop body 0:
-    Source: '../../src/ted.rs', lines 578:4-584:5
+    Source: '../../src/ted.rs', lines 581:4-587:5
     Visibility: public -/
 @[rust_loop_body]
 def ted.ted_mapping_with_loop.body
@@ -1685,7 +1685,7 @@ def ted.ted_mapping_with_loop.body
   else ok (done pairs)
 
 /-- [difffold_lines_extract::ted::ted_mapping_with]: loop 0:
-    Source: '../../src/ted.rs', lines 578:4-584:5
+    Source: '../../src/ted.rs', lines 581:4-587:5
     Visibility: public -/
 @[rust_loop]
 def ted.ted_mapping_with_loop
@@ -1698,7 +1698,7 @@ def ted.ted_mapping_with_loop
     (pairs, x)
 
 /-- [difffold_lines_extract::ted::ted_mapping_with]:
-    Source: '../../src/ted.rs', lines 566:0-586:1
+    Source: '../../src/ted.rs', lines 569:0-589:1
     Visibility: public -/
 def ted.ted_mapping_with
   (a : ted.PostTree) (b : ted.PostTree) (prefer_match : Bool) :
@@ -1721,7 +1721,7 @@ def ted.ted_mapping_with
       ok { cost, pairs }
 
 /-- [difffold_lines_extract::ted::Check]
-    Source: '../../src/ted.rs', lines 732:0-743:1
+    Source: '../../src/ted.rs', lines 749:0-760:1
     Visibility: public -/
 @[discriminant isize]
 inductive ted.Check where
@@ -1732,7 +1732,7 @@ inductive ted.Check where
 | Pre : Std.Usize → Std.Usize → ted.Check
 
 /-- [difffold_lines_extract::ted::check_core]: loop body 0:
-    Source: '../../src/ted.rs', lines 759:4-773:5
+    Source: '../../src/ted.rs', lines 776:4-790:5
     Visibility: public -/
 @[rust_loop_body]
 def ted.check_core_loop0.body
@@ -1789,7 +1789,7 @@ def ted.check_core_loop0.body
   else ok (done (to_b, verdict, false))
 
 /-- [difffold_lines_extract::ted::check_core]: loop 0:
-    Source: '../../src/ted.rs', lines 759:4-773:5
+    Source: '../../src/ted.rs', lines 776:4-790:5
     Visibility: public -/
 @[rust_loop]
 def ted.check_core_loop0
@@ -1804,7 +1804,7 @@ def ted.check_core_loop0
     (to_b, to_a, verdict, ok1, i)
 
 /-- [difffold_lines_extract::ted::check_core]: loop body 1:
-    Source: '../../src/ted.rs', lines 779:4-790:5
+    Source: '../../src/ted.rs', lines 796:4-807:5
     Visibility: public -/
 @[rust_loop_body]
 def ted.check_core_loop1.body
@@ -1840,7 +1840,7 @@ def ted.check_core_loop1.body
   else ok (done (verdict, false))
 
 /-- [difffold_lines_extract::ted::check_core]: loop 1:
-    Source: '../../src/ted.rs', lines 779:4-790:5
+    Source: '../../src/ted.rs', lines 796:4-807:5
     Visibility: public -/
 @[rust_loop]
 def ted.check_core_loop1
@@ -1854,7 +1854,7 @@ def ted.check_core_loop1
     (verdict, ok1, prev, x)
 
 /-- [difffold_lines_extract::ted::check_core]: loop body 2:
-    Source: '../../src/ted.rs', lines 798:4-801:5
+    Source: '../../src/ted.rs', lines 815:4-818:5
     Visibility: public -/
 @[rust_loop_body]
 def ted.check_core_loop2.body
@@ -1878,7 +1878,7 @@ def ted.check_core_loop2.body
   else ok (done «at»)
 
 /-- [difffold_lines_extract::ted::check_core]: loop 2:
-    Source: '../../src/ted.rs', lines 798:4-801:5
+    Source: '../../src/ted.rs', lines 815:4-818:5
     Visibility: public -/
 @[rust_loop]
 def ted.check_core_loop2
@@ -1891,7 +1891,7 @@ def ted.check_core_loop2
     (x, «at»)
 
 /-- [difffold_lines_extract::ted::check_core]: loop body 3:
-    Source: '../../src/ted.rs', lines 804:4-816:5
+    Source: '../../src/ted.rs', lines 821:4-833:5
     Visibility: public -/
 @[rust_loop_body]
 def ted.check_core_loop3.body
@@ -1943,7 +1943,7 @@ def ted.check_core_loop3.body
   else ok (done (verdict, false))
 
 /-- [difffold_lines_extract::ted::check_core]: loop 3:
-    Source: '../../src/ted.rs', lines 804:4-816:5
+    Source: '../../src/ted.rs', lines 821:4-833:5
     Visibility: public -/
 @[rust_loop]
 def ted.check_core_loop3
@@ -1958,7 +1958,7 @@ def ted.check_core_loop3
     (verdict, ok1, prev_pre, k)
 
 /-- [difffold_lines_extract::ted::check_core]: loop body 4:
-    Source: '../../src/ted.rs', lines 822:4-828:5
+    Source: '../../src/ted.rs', lines 839:4-845:5
     Visibility: public -/
 @[rust_loop_body]
 def ted.check_core_loop4.body
@@ -1992,7 +1992,7 @@ def ted.check_core_loop4.body
   else ok (done relabels)
 
 /-- [difffold_lines_extract::ted::check_core]: loop 4:
-    Source: '../../src/ted.rs', lines 822:4-828:5
+    Source: '../../src/ted.rs', lines 839:4-845:5
     Visibility: public -/
 @[rust_loop]
 def ted.check_core_loop4
@@ -2011,7 +2011,7 @@ def ted.check_core_loop4
     (x, relabels)
 
 /-- [difffold_lines_extract::ted::check_core]:
-    Source: '../../src/ted.rs', lines 751:0-831:1
+    Source: '../../src/ted.rs', lines 768:0-848:1
     Visibility: public -/
 def ted.check_core
   (a : ted.PostTree) (b : ted.PostTree) (pairs : Slice (Std.U32 × Std.U32)) :
@@ -2058,7 +2058,7 @@ def ted.check_core
   else ok verdict
 
 /-- [difffold_lines_extract::ted::Replay]
-    Source: '../../src/ted.rs', lines 854:0-866:1
+    Source: '../../src/ted.rs', lines 871:0-883:1
     Visibility: public -/
 @[discriminant isize]
 inductive ted.Replay where
@@ -2069,7 +2069,7 @@ inductive ted.Replay where
 | Shape : Std.Usize → Std.Usize → ted.Replay
 
 /-- [difffold_lines_extract::ted::replay_core]: loop body 0:
-    Source: '../../src/ted.rs', lines 885:4-899:5
+    Source: '../../src/ted.rs', lines 902:4-916:5
     Visibility: public -/
 @[rust_loop_body]
 def ted.replay_core_loop0.body
@@ -2126,7 +2126,7 @@ def ted.replay_core_loop0.body
   else ok (done (to_b, to_a, verdict, false))
 
 /-- [difffold_lines_extract::ted::replay_core]: loop 0:
-    Source: '../../src/ted.rs', lines 885:4-899:5
+    Source: '../../src/ted.rs', lines 902:4-916:5
     Visibility: public -/
 @[rust_loop]
 def ted.replay_core_loop0
@@ -2142,7 +2142,7 @@ def ted.replay_core_loop0
     (to_b, to_a, verdict, ok1, i)
 
 /-- [difffold_lines_extract::ted::replay_core]: loop body 1:
-    Source: '../../src/ted.rs', lines 905:4-909:5
+    Source: '../../src/ted.rs', lines 922:4-926:5
     Visibility: public -/
 @[rust_loop_body]
 def ted.replay_core_loop1.body
@@ -2172,7 +2172,7 @@ def ted.replay_core_loop1.body
   else ok (done cnt_a)
 
 /-- [difffold_lines_extract::ted::replay_core]: loop 1:
-    Source: '../../src/ted.rs', lines 905:4-909:5
+    Source: '../../src/ted.rs', lines 922:4-926:5
     Visibility: public -/
 @[rust_loop]
 def ted.replay_core_loop1
@@ -2185,7 +2185,7 @@ def ted.replay_core_loop1
     (cnt_a, x)
 
 /-- [difffold_lines_extract::ted::replay_core]: loop body 2:
-    Source: '../../src/ted.rs', lines 912:4-916:5
+    Source: '../../src/ted.rs', lines 929:4-933:5
     Visibility: public -/
 @[rust_loop_body]
 def ted.replay_core_loop2.body
@@ -2215,7 +2215,7 @@ def ted.replay_core_loop2.body
   else ok (done cnt_b)
 
 /-- [difffold_lines_extract::ted::replay_core]: loop 2:
-    Source: '../../src/ted.rs', lines 912:4-916:5
+    Source: '../../src/ted.rs', lines 929:4-933:5
     Visibility: public -/
 @[rust_loop]
 def ted.replay_core_loop2
@@ -2228,7 +2228,7 @@ def ted.replay_core_loop2
     (cnt_b, y)
 
 /-- [difffold_lines_extract::ted::replay_core]: loop body 3:
-    Source: '../../src/ted.rs', lines 920:4-940:5
+    Source: '../../src/ted.rs', lines 937:4-957:5
     Visibility: public -/
 @[rust_loop_body]
 def ted.replay_core_loop3.body
@@ -2307,7 +2307,7 @@ def ted.replay_core_loop3.body
   else ok (done (verdict, false, ops))
 
 /-- [difffold_lines_extract::ted::replay_core]: loop 3:
-    Source: '../../src/ted.rs', lines 920:4-940:5
+    Source: '../../src/ted.rs', lines 937:4-957:5
     Visibility: public -/
 @[rust_loop]
 def ted.replay_core_loop3
@@ -2327,7 +2327,7 @@ def ted.replay_core_loop3
     (verdict, ok1, x, ops, prev)
 
 /-- [difffold_lines_extract::ted::replay_core]:
-    Source: '../../src/ted.rs', lines 877:0-946:1
+    Source: '../../src/ted.rs', lines 894:0-963:1
     Visibility: public -/
 def ted.replay_core
   (a : ted.PostTree) (b : ted.PostTree) (pairs : Slice (Std.U32 × Std.U32)) :

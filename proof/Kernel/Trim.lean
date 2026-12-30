@@ -6,7 +6,7 @@ namespace difffold_kernel_extract
 @[step] theorem trim_loop0_spec (v : alloc.vec.Vec Std.U32) (first : Std.Usize)
     (hlen : v.length < 2 ^ 31) (hf : first.val ≤ v.length)
     (hz : ∀ t < first.val, INFn ≤ v.val[t]!.val) :
-    kernel.trim_row_loop0 v first ⦃ r =>
+    kernel.trim_row_loop0 (alloc.vec.Vec.deref v) first ⦃ r =>
       r.val ≤ v.length ∧ (∀ t < r.val, INFn ≤ v.val[t]!.val) ∧
       (r.val < v.length → v.val[r.val]!.val < INFn) ⦄ := by
   unfold kernel.trim_row_loop0
@@ -39,7 +39,7 @@ theorem trim_loop1_spec (v : alloc.vec.Vec Std.U32) (first last0 last : Std.Usiz
     (hl0 : last0.val < v.length) (hfl : first.val ≤ last.val) (hll : last.val ≤ last0.val)
     (hfv : v.val[first.val]!.val < INFn)
     (htail : ∀ t, last.val < t → t ≤ last0.val → INFn ≤ v.val[t]!.val) :
-    kernel.trim_row_loop1 v last ⦃ r =>
+    kernel.trim_row_loop1 (alloc.vec.Vec.deref v) last ⦃ r =>
       r.val ≤ last0.val ∧ first.val ≤ r.val ∧ v.val[r.val]!.val < INFn ∧
       (∀ t, r.val < t → t ≤ last0.val → INFn ≤ v.val[t]!.val) ⦄ := by
   unfold kernel.trim_row_loop1
@@ -78,7 +78,7 @@ theorem trim_loop2_spec (v kept : alloc.vec.Vec Std.U32) (first last k : Std.Usi
     (hl : last.val < v.length) (hfk : first.val ≤ k.val) (hkl : k.val ≤ last.val + 1)
     (hkept : kept.length = k.val - first.val)
     (hel : ∀ t < kept.length, kept.val[t]!.val = v.val[first.val + t]!.val) :
-    kernel.trim_row_loop2 v last kept k ⦃ r =>
+    kernel.trim_row_loop2 (alloc.vec.Vec.deref v) last kept k ⦃ r =>
       r.length = last.val + 1 - first.val ∧
       ∀ t < r.length, r.val[t]!.val = v.val[first.val + t]!.val ⦄ := by
   unfold kernel.trim_row_loop2
@@ -119,7 +119,7 @@ column. `none` means every cell was pruned. -/
 theorem trim_row_spec (v : alloc.vec.Vec Std.U32) (plo : Std.Usize)
     (hlen : v.length < 2 ^ 31) (hplo : plo.val < 2 ^ 31)
     (hv : ∀ t < v.length, v.val[t]!.val ≤ INFn) :
-    kernel.trim_row v plo ⦃ r =>
+    kernel.trim_row (alloc.vec.Vec.deref v) plo ⦃ r =>
       match r with
       | none => ∀ t < v.length, v.val[t]!.val = INFn
       | some row => 0 < row.v.length ∧ plo.val ≤ row.lo.val ∧
