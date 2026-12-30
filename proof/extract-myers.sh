@@ -12,7 +12,8 @@ SCRATCH=${SCRATCH:-${TMPDIR:-/tmp}/difffold-extract-myers}
 mkdir -p "$SCRATCH/sysroot" "$SCRATCH/target" gen
 export PATH="$AENEAS_HOME:$PATH"
 export CHARON_MIRI_SYSROOT="$SCRATCH/sysroot" CHARON_MIRI_SYSROOTS="$SCRATCH/sysroot" MIRI_SYSROOT="$SCRATCH/sysroot"
-args=(); for r in common_prefix common_suffix snake snake_back line_start suffix_on_line_start count_block count_byte count_lines; do args+=(--start-from "crate::mcore::$r"); done
+source ./roots.sh
+myers_roots
 ( cd extract-myers && "$AENEAS_HOME/charon" cargo --preset aeneas --dest-file ../gen/difffold_myers.llbc "${args[@]}" -- --offline --lib --target-dir "$SCRATCH/target" )
 rm -rf gen/lean-myers && mkdir -p gen/lean-myers
 "$AENEAS_HOME/aeneas" -backend lean -dest gen/lean-myers -no-progress-bar gen/difffold_myers.llbc
