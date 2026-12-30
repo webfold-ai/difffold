@@ -62,8 +62,13 @@ impl Row {
 
 /// `|x - y|`.
 #[must_use]
+#[allow(clippy::manual_abs_diff)] // Keep both branches visible to Aeneas instead of an external axiom.
 pub fn adiff(x: u32, y: u32) -> u32 {
-    x.abs_diff(y)
+    if x >= y {
+        x - y
+    } else {
+        y - x
+    }
 }
 
 /// The smaller of two values.

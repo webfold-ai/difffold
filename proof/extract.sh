@@ -17,8 +17,8 @@ SCRATCH=${SCRATCH:-${TMPDIR:-/tmp}/difffold-extract}
 mkdir -p "$SCRATCH/sysroot" "$SCRATCH/target" gen/lean
 export PATH="$AENEAS_HOME:$PATH"
 export CHARON_MIRI_SYSROOT="$SCRATCH/sysroot" CHARON_MIRI_SYSROOTS="$SCRATCH/sysroot" MIRI_SYSROOT="$SCRATCH/sysroot"
-roots=(fill first_row row_cells cell_value del_cand ins_cand lower_bound diag_stage pick count_cell trim_row suffix_sums bound adiff umin Row::at)
-args=(); for r in "${roots[@]}"; do args+=(--start-from "crate::kernel::$r"); done
+source ./roots.sh
+kernel_roots
 ( cd extract && "$AENEAS_HOME/charon" cargo --preset aeneas --dest-file ../gen/difffold_kernel.llbc "${args[@]}" -- --offline --lib --target-dir "$SCRATCH/target" )
 rm -rf gen/lean && mkdir -p gen/lean
 "$AENEAS_HOME/aeneas" -backend lean -dest gen/lean -no-progress-bar gen/difffold_kernel.llbc

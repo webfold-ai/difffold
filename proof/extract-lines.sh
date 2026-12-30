@@ -15,14 +15,15 @@ SCRATCH=${SCRATCH:-${TMPDIR:-/tmp}/difffold-extract}
 mkdir -p "$SCRATCH/sysroot" "$SCRATCH/target"
 export PATH="$AENEAS_HOME:$PATH"
 export CHARON_MIRI_SYSROOT="$SCRATCH/sysroot" CHARON_MIRI_SYSROOTS="$SCRATCH/sysroot" MIRI_SYSROOT="$SCRATCH/sysroot"
-args=(); for r in nl_mask word common_prefix common_suffix first_in_block last_in_block count_block count_byte count_true each; do args+=(--start-from "crate::lines::$r"); done
-for r in first_nl last_nl; do args+=(--start-from "crate::lines_core::$r"); done
+source ./roots.sh
+lines_roots
 ( cd extract-lines && "$AENEAS_HOME/charon" cargo --preset aeneas --dest-file ../gen/difffold_lines.llbc "${args[@]}" -- --offline --lib --target-dir "$SCRATCH/target" )
 rm -rf gen/lean-lines && mkdir -p gen/lean-lines
 "$AENEAS_HOME/aeneas" -backend lean -dest gen/lean-lines -no-progress-bar gen/difffold_lines.llbc
-( cd extract-lines && "$AENEAS_HOME/charon" cargo --preset aeneas --dest-file ../gen/difffold_ted.llbc --start-from crate::root_from_kids --start-from crate::ted::label_lower_bound --start-from crate::ted::fill_window --start-from crate::ted::within_td --start-from crate::ted::ted_oriented --start-from crate::ted::ted_stats --start-from crate::ted::check_core --start-from crate::ted::replay_core --start-from crate::ted::ted_mapping_with -- --offline --lib --target-dir "$SCRATCH/target" )
+ted_roots
+( cd extract-lines && "$AENEAS_HOME/charon" cargo --preset aeneas --dest-file ../gen/difffold_ted.llbc "${args[@]}" -- --offline --lib --target-dir "$SCRATCH/target" )
 rm -rf gen/lean-ted && mkdir -p gen/lean-ted
-"$AENEAS_HOME/aeneas" -backend lean -dest gen/lean-ted -no-progress-bar gen/difffold_ted.llbc || true
+"$AENEAS_HOME/aeneas" -backend lean -dest gen/lean-ted -no-progress-bar gen/difffold_ted.llbc
 {
   echo "charon:   $("$AENEAS_HOME/charon" version | sed 's/ (.*//')"
   echo "aeneas:   $("$AENEAS_HOME/aeneas" -version | sed 's/-[0-9a-f]\{7,\}$//')"

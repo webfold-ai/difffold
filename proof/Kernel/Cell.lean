@@ -70,7 +70,7 @@ abbrev Ctx.h (C : Ctx O inst) : Nat → Nat → Nat := hK C.ra C.rb C.on
 @[step] theorem ins_cand_spec (v : alloc.vec.Vec Std.U32) (j plo : Std.Usize) (sb : Slice Std.U32)
     (hplo : plo.val ≤ j.val) (hvlen : v.length = j.val - plo.val) (hjm : j.val ≤ sb.val.length)
     (hv : ∀ t < v.length, v.val[t]!.val ≤ INFn) (hsb : ∀ t < sb.val.length, sb.val[t]!.val ≤ 2 ^ 27) :
-    kernel.ins_cand v j plo sb ⦃ x =>
+    kernel.ins_cand (alloc.vec.Vec.deref v) j plo sb ⦃ x =>
       x.val = if j.val > plo.val then v.val[v.length - 1]!.val + sb.val[j.val - 1]!.val else INFn ⦄ := by
   unfold kernel.ins_cand
   split

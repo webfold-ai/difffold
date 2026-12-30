@@ -60,7 +60,7 @@ def kernel.Row.at (self : kernel.Row) (j : Std.Usize) : Result Std.U32 := do
     else ok kernel.INF
 
 /-- [difffold_kernel_extract::kernel::adiff]:
-    Source: '../../src/kernel.rs', lines 65:0-71:1
+    Source: '../../src/kernel.rs', lines 66:0-72:1
     Visibility: public -/
 def kernel.adiff (x : Std.U32) (y : Std.U32) : Result Std.U32 := do
   if x >= y
@@ -68,7 +68,7 @@ def kernel.adiff (x : Std.U32) (y : Std.U32) : Result Std.U32 := do
   else y - x
 
 /-- [difffold_kernel_extract::kernel::umin]:
-    Source: '../../src/kernel.rs', lines 75:0-81:1
+    Source: '../../src/kernel.rs', lines 76:0-82:1
     Visibility: public -/
 def kernel.umin (x : Std.U32) (y : Std.U32) : Result Std.U32 := do
   if x <= y
@@ -76,7 +76,7 @@ def kernel.umin (x : Std.U32) (y : Std.U32) : Result Std.U32 := do
   else ok y
 
 /-- [difffold_kernel_extract::kernel::suffix_sums]: loop body 0:
-    Source: '../../src/kernel.rs', lines 89:4-92:5
+    Source: '../../src/kernel.rs', lines 90:4-93:5
     Visibility: public -/
 @[rust_loop_body]
 def kernel.suffix_sums_loop0.body
@@ -92,7 +92,7 @@ def kernel.suffix_sums_loop0.body
   else ok (done out)
 
 /-- [difffold_kernel_extract::kernel::suffix_sums]: loop 0:
-    Source: '../../src/kernel.rs', lines 89:4-92:5
+    Source: '../../src/kernel.rs', lines 90:4-93:5
     Visibility: public -/
 @[rust_loop]
 def kernel.suffix_sums_loop0
@@ -104,7 +104,7 @@ def kernel.suffix_sums_loop0
     (out, k)
 
 /-- [difffold_kernel_extract::kernel::suffix_sums]: loop body 1:
-    Source: '../../src/kernel.rs', lines 94:4-98:5
+    Source: '../../src/kernel.rs', lines 95:4-99:5
     Visibility: public -/
 @[rust_loop_body]
 def kernel.suffix_sums_loop1.body
@@ -129,7 +129,7 @@ def kernel.suffix_sums_loop1.body
   else ok (done out)
 
 /-- [difffold_kernel_extract::kernel::suffix_sums]: loop 1:
-    Source: '../../src/kernel.rs', lines 94:4-98:5
+    Source: '../../src/kernel.rs', lines 95:4-99:5
     Visibility: public -/
 @[rust_loop]
 def kernel.suffix_sums_loop1
@@ -141,7 +141,7 @@ def kernel.suffix_sums_loop1
     (out, i)
 
 /-- [difffold_kernel_extract::kernel::suffix_sums]:
-    Source: '../../src/kernel.rs', lines 85:0-100:1
+    Source: '../../src/kernel.rs', lines 86:0-101:1
     Visibility: public -/
 def kernel.suffix_sums
   (x : Slice Std.U32) : Result (alloc.vec.Vec Std.U32) := do
@@ -150,7 +150,7 @@ def kernel.suffix_sums
   kernel.suffix_sums_loop1 x out n
 
 /-- [difffold_kernel_extract::kernel::bound]:
-    Source: '../../src/kernel.rs', lines 104:0-106:1
+    Source: '../../src/kernel.rs', lines 105:0-107:1
     Visibility: public -/
 def kernel.bound
   (ra : Slice Std.U32) (rb : Slice Std.U32) (i : Std.Usize) (j : Std.Usize) :
@@ -161,7 +161,7 @@ def kernel.bound
   kernel.adiff i1 i2
 
 /-- [difffold_kernel_extract::kernel::hh]:
-    Source: '../../src/kernel.rs', lines 108:0-114:1 -/
+    Source: '../../src/kernel.rs', lines 109:0-115:1 -/
 def kernel.hh
   (ra : Slice Std.U32) (rb : Slice Std.U32) (on : Bool) (i : Std.Usize)
   (j : Std.Usize) :
@@ -172,7 +172,7 @@ def kernel.hh
   else ok 0#u32
 
 /-- [difffold_kernel_extract::kernel::first_row]: loop body 0:
-    Source: '../../src/kernel.rs', lines 123:4-130:5
+    Source: '../../src/kernel.rs', lines 124:4-131:5
     Visibility: public -/
 @[rust_loop_body]
 def kernel.first_row_loop.body
@@ -200,7 +200,7 @@ def kernel.first_row_loop.body
   else ok (done v0)
 
 /-- [difffold_kernel_extract::kernel::first_row]: loop 0:
-    Source: '../../src/kernel.rs', lines 123:4-130:5
+    Source: '../../src/kernel.rs', lines 124:4-131:5
     Visibility: public -/
 @[rust_loop]
 def kernel.first_row_loop
@@ -214,7 +214,7 @@ def kernel.first_row_loop
     (v0, j0)
 
 /-- [difffold_kernel_extract::kernel::first_row]:
-    Source: '../../src/kernel.rs', lines 118:0-132:1
+    Source: '../../src/kernel.rs', lines 119:0-133:1
     Visibility: public -/
 def kernel.first_row
   (sb : Slice Std.U32) (ra : Slice Std.U32) (rb : Slice Std.U32) (on : Bool)
@@ -227,7 +227,7 @@ def kernel.first_row
   ok { lo := 0#usize, v := v01 }
 
 /-- [difffold_kernel_extract::kernel::del_cand]:
-    Source: '../../src/kernel.rs', lines 136:0-143:1
+    Source: '../../src/kernel.rs', lines 137:0-144:1
     Visibility: public -/
 def kernel.del_cand
   (prev : kernel.Row) (j : Std.Usize) (sa : Slice Std.U32) (i : Std.Usize) :
@@ -241,26 +241,24 @@ def kernel.del_cand
   else ok kernel.INF
 
 /-- [difffold_kernel_extract::kernel::ins_cand]:
-    Source: '../../src/kernel.rs', lines 148:0-154:1
+    Source: '../../src/kernel.rs', lines 149:0-155:1
     Visibility: public -/
 def kernel.ins_cand
-  (v : alloc.vec.Vec Std.U32) (j : Std.Usize) (plo : Std.Usize)
-  (sb : Slice Std.U32) :
+  (v : Slice Std.U32) (j : Std.Usize) (plo : Std.Usize) (sb : Slice Std.U32) :
   Result Std.U32
   := do
   if j > plo
   then
-    let i := alloc.vec.Vec.len v
+    let i := Slice.len v
     let i1 ← i - 1#usize
-    let i2 ←
-      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Std.U32) v i1
+    let i2 ← Slice.index_usize v i1
     let i3 ← j - 1#usize
     let i4 ← Slice.index_usize sb i3
     i2 + i4
   else ok kernel.INF
 
 /-- [difffold_kernel_extract::kernel::lower_bound]:
-    Source: '../../src/kernel.rs', lines 159:0-165:1
+    Source: '../../src/kernel.rs', lines 160:0-166:1
     Visibility: public -/
 def kernel.lower_bound
   (on : Bool) (diag : Std.U32) (sa_i : Std.U32) (sb_j : Std.U32) :
@@ -272,7 +270,7 @@ def kernel.lower_bound
   else ok diag
 
 /-- [difffold_kernel_extract::kernel::diag_stage]:
-    Source: '../../src/kernel.rs', lines 171:0-201:1
+    Source: '../../src/kernel.rs', lines 172:0-202:1
     Visibility: public -/
 def kernel.diag_stage
   {O : Type} (OracleInst : kernel.Oracle O) (o : O) (prev : kernel.Row)
@@ -313,11 +311,11 @@ def kernel.diag_stage
   else ok (best0, o, c)
 
 /-- [difffold_kernel_extract::kernel::cell_value]:
-    Source: '../../src/kernel.rs', lines 206:0-225:1
+    Source: '../../src/kernel.rs', lines 207:0-226:1
     Visibility: public -/
 def kernel.cell_value
   {O : Type} (OracleInst : kernel.Oracle O) (o : O) (prev : kernel.Row)
-  (v : alloc.vec.Vec Std.U32) (i : Std.Usize) (j : Std.Usize) (plo : Std.Usize)
+  (v : Slice Std.U32) (i : Std.Usize) (j : Std.Usize) (plo : Std.Usize)
   (sa : Slice Std.U32) (sb : Slice Std.U32) (ra : Slice Std.U32)
   (rb : Slice Std.U32) (tau : Std.U32) (on : Bool) (c : kernel.Counters) :
   Result (Std.U32 × O × kernel.Counters)
@@ -328,7 +326,7 @@ def kernel.cell_value
   kernel.diag_stage OracleInst o prev i j sa sb ra rb tau on best0 c
 
 /-- [difffold_kernel_extract::kernel::pick]:
-    Source: '../../src/kernel.rs', lines 229:0-235:1
+    Source: '../../src/kernel.rs', lines 230:0-236:1
     Visibility: public -/
 def kernel.pick (kept : Bool) (best : Std.U32) : Result Std.U32 := do
   if kept
@@ -336,7 +334,7 @@ def kernel.pick (kept : Bool) (best : Std.U32) : Result Std.U32 := do
   else ok kernel.INF
 
 /-- [difffold_kernel_extract::kernel::count_cell]:
-    Source: '../../src/kernel.rs', lines 239:0-243:1
+    Source: '../../src/kernel.rs', lines 240:0-248:1
     Visibility: public -/
 def kernel.count_cell
   (c : kernel.Counters) (kept : Bool) : Result kernel.Counters := do
@@ -348,7 +346,7 @@ def kernel.count_cell
   else ok { c with cells }
 
 /-- [difffold_kernel_extract::kernel::row_cells]: loop body 0:
-    Source: '../../src/kernel.rs', lines 265:4-279:1
+    Source: '../../src/kernel.rs', lines 270:4-284:1
     Visibility: public -/
 @[rust_loop_body]
 def kernel.row_cells_loop.body
@@ -361,8 +359,9 @@ def kernel.row_cells_loop.body
   Result (ControlFlow (O × kernel.Counters × (alloc.vec.Vec Std.U32) ×
     Std.Usize) ((alloc.vec.Vec Std.U32) × O × kernel.Counters))
   := do
+  let s := alloc.vec.Vec.deref v1
   let (best, o1, c1) ←
-    kernel.cell_value OracleInst o { lo := plo, v } v1 i j prev.lo sa sb ra rb
+    kernel.cell_value OracleInst o { lo := plo, v } s i j prev.lo sa sb ra rb
       tau on c
   let i1 ← kernel.hh ra rb on i j
   let i2 ← best + i1
@@ -382,7 +381,7 @@ def kernel.row_cells_loop.body
       else ok (done (v2, o1, c2))
 
 /-- [difffold_kernel_extract::kernel::row_cells]: loop 0:
-    Source: '../../src/kernel.rs', lines 265:4-279:1
+    Source: '../../src/kernel.rs', lines 270:4-284:1
     Visibility: public -/
 @[rust_loop]
 def kernel.row_cells_loop
@@ -400,7 +399,7 @@ def kernel.row_cells_loop
     (o, c, v1, j)
 
 /-- [difffold_kernel_extract::kernel::row_cells]:
-    Source: '../../src/kernel.rs', lines 248:0-279:1
+    Source: '../../src/kernel.rs', lines 253:0-284:1
     Visibility: public -/
 def kernel.row_cells
   {O : Type} (OracleInst : kernel.Oracle O) (o : O) (prev : kernel.Row)
@@ -417,19 +416,17 @@ def kernel.row_cells
     m phi (alloc.vec.Vec.new Std.U32) prev.lo
 
 /-- [difffold_kernel_extract::kernel::trim_row]: loop body 0:
-    Source: '../../src/kernel.rs', lines 285:4-287:5
+    Source: '../../src/kernel.rs', lines 290:4-292:5
     Visibility: public -/
 @[rust_loop_body]
 def kernel.trim_row_loop0.body
-  (v : alloc.vec.Vec Std.U32) (first : Std.Usize) :
+  (v : Slice Std.U32) (first : Std.Usize) :
   Result (ControlFlow Std.Usize Std.Usize)
   := do
-  let i := alloc.vec.Vec.len v
+  let i := Slice.len v
   if first < i
   then
-    let i1 ←
-      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Std.U32) v
-        first
+    let i1 ← Slice.index_usize v first
     if i1 >= kernel.INF
     then let first1 ← first + 1#usize
          ok (cont first1)
@@ -437,66 +434,64 @@ def kernel.trim_row_loop0.body
   else ok (done first)
 
 /-- [difffold_kernel_extract::kernel::trim_row]: loop 0:
-    Source: '../../src/kernel.rs', lines 285:4-287:5
+    Source: '../../src/kernel.rs', lines 290:4-292:5
     Visibility: public -/
 @[rust_loop]
 def kernel.trim_row_loop0
-  (v : alloc.vec.Vec Std.U32) (first : Std.Usize) : Result Std.Usize := do
+  (v : Slice Std.U32) (first : Std.Usize) : Result Std.Usize := do
   loop
     (fun first1 => kernel.trim_row_loop0.body v first1)
     first
 
 /-- [difffold_kernel_extract::kernel::trim_row]: loop body 1:
-    Source: '../../src/kernel.rs', lines 292:8-294:9
+    Source: '../../src/kernel.rs', lines 297:8-299:9
     Visibility: public -/
 @[rust_loop_body]
 def kernel.trim_row_loop1.body
-  (v : alloc.vec.Vec Std.U32) (last : Std.Usize) :
+  (v : Slice Std.U32) (last : Std.Usize) :
   Result (ControlFlow Std.Usize Std.Usize)
   := do
-  let i ←
-    alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Std.U32) v last
+  let i ← Slice.index_usize v last
   if i >= kernel.INF
   then let last1 ← last - 1#usize
        ok (cont last1)
   else ok (done last)
 
 /-- [difffold_kernel_extract::kernel::trim_row]: loop 1:
-    Source: '../../src/kernel.rs', lines 292:8-294:9
+    Source: '../../src/kernel.rs', lines 297:8-299:9
     Visibility: public -/
 @[rust_loop]
 def kernel.trim_row_loop1
-  (v : alloc.vec.Vec Std.U32) (last : Std.Usize) : Result Std.Usize := do
+  (v : Slice Std.U32) (last : Std.Usize) : Result Std.Usize := do
   loop
     (fun last1 => kernel.trim_row_loop1.body v last1)
     last
 
 /-- [difffold_kernel_extract::kernel::trim_row]: loop body 2:
-    Source: '../../src/kernel.rs', lines 297:8-300:9
+    Source: '../../src/kernel.rs', lines 302:8-305:9
     Visibility: public -/
 @[rust_loop_body]
 def kernel.trim_row_loop2.body
-  (v : alloc.vec.Vec Std.U32) (last : Std.Usize)
-  (kept_row : alloc.vec.Vec Std.U32) (k : Std.Usize) :
+  (v : Slice Std.U32) (last : Std.Usize) (kept_row : alloc.vec.Vec Std.U32)
+  (k : Std.Usize) :
   Result (ControlFlow ((alloc.vec.Vec Std.U32) × Std.Usize) (alloc.vec.Vec
     Std.U32))
   := do
   if k <= last
   then
-    let i ←
-      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Std.U32) v k
+    let i ← Slice.index_usize v k
     let kept_row1 ← alloc.vec.Vec.push kept_row i
     let k1 ← k + 1#usize
     ok (cont (kept_row1, k1))
   else ok (done kept_row)
 
 /-- [difffold_kernel_extract::kernel::trim_row]: loop 2:
-    Source: '../../src/kernel.rs', lines 297:8-300:9
+    Source: '../../src/kernel.rs', lines 302:8-305:9
     Visibility: public -/
 @[rust_loop]
 def kernel.trim_row_loop2
-  (v : alloc.vec.Vec Std.U32) (last : Std.Usize)
-  (kept_row : alloc.vec.Vec Std.U32) (k : Std.Usize) :
+  (v : Slice Std.U32) (last : Std.Usize) (kept_row : alloc.vec.Vec Std.U32)
+  (k : Std.Usize) :
   Result (alloc.vec.Vec Std.U32)
   := do
   loop
@@ -504,18 +499,16 @@ def kernel.trim_row_loop2
     (kept_row, k)
 
 /-- [difffold_kernel_extract::kernel::trim_row]:
-    Source: '../../src/kernel.rs', lines 283:0-303:1
+    Source: '../../src/kernel.rs', lines 288:0-311:1
     Visibility: public -/
 def kernel.trim_row
-  (v : alloc.vec.Vec Std.U32) (plo : Std.Usize) :
-  Result (Option kernel.Row)
-  := do
+  (v : Slice Std.U32) (plo : Std.Usize) : Result (Option kernel.Row) := do
   let first ← kernel.trim_row_loop0 v 0#usize
-  let i := alloc.vec.Vec.len v
+  let i := Slice.len v
   if first = i
   then ok none
   else
-    let i1 := alloc.vec.Vec.len v
+    let i1 := Slice.len v
     let last ← i1 - 1#usize
     let last1 ← kernel.trim_row_loop1 v last
     let kept_row ←
@@ -524,7 +517,7 @@ def kernel.trim_row
     ok (some { lo := i2, v := kept_row })
 
 /-- [difffold_kernel_extract::kernel::fill]: loop body 0:
-    Source: '../../src/kernel.rs', lines 326:4-334:5
+    Source: '../../src/kernel.rs', lines 334:4-342:5
     Visibility: public -/
 @[rust_loop_body]
 def kernel.fill_loop.body
@@ -549,7 +542,8 @@ def kernel.fill_loop.body
           rows i1
       let (v, o1, c1) ←
         kernel.row_cells OracleInst o r1 i sa sb ra rb tau on c
-      let o2 ← kernel.trim_row v r.lo
+      let s := alloc.vec.Vec.deref v
+      let o2 ← kernel.trim_row s r.lo
       let (rows1, ok2) ←
         match o2 with
         | none => ok (rows, false)
@@ -563,7 +557,7 @@ def kernel.fill_loop.body
   else ok (done (o, c, rows, ok1))
 
 /-- [difffold_kernel_extract::kernel::fill]: loop 0:
-    Source: '../../src/kernel.rs', lines 326:4-334:5
+    Source: '../../src/kernel.rs', lines 334:4-342:5
     Visibility: public -/
 @[rust_loop]
 def kernel.fill_loop
@@ -579,7 +573,7 @@ def kernel.fill_loop
     (o, c, rows, i, ok1)
 
 /-- [difffold_kernel_extract::kernel::fill]:
-    Source: '../../src/kernel.rs', lines 310:0-340:1
+    Source: '../../src/kernel.rs', lines 318:0-348:1
     Visibility: public -/
 def kernel.fill
   {O : Type} (OracleInst : kernel.Oracle O) (o : O) (sa : Slice Std.U32)

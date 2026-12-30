@@ -6,13 +6,15 @@ after the worker that wrote them was interrupted; the output is in `AXIOMS.txt`.
 theorem depends only on `propext`, `Classical.choice` and `Quot.sound`, or on `propext` and
 `Quot.sound` alone.
 
-```sh
-source env.sh        # puts the pinned Lean on PATH (the toolchain lives in the session scratchpad)
-./build.sh Basic Prune Decision Link Strip
-```
+With `APEIRON_HOME` pointing at an Apeiron checkout containing
+`tools/cloud-proof/core`, run `proof/compact.sh --install` from the repository
+root once. Subsequent `proof/compact.sh` runs use the cached tools. The command
+checks five Lean models and compares fresh Charon/Aeneas translations with
+the five committed generated files. It does not run the Lake backend proofs
+or write receipts. Any failed translation or mismatch fails the command.
 
-`env.sh` points at a scratchpad toolchain that is deleted with the session; re-install Lean 4.31.0
-with `elan` to reproduce.
+With Lean 4.31.0 on PATH, run `cd proof && ./build.sh` to check only the models.
+Set `LEAN_HOME` and source `env.sh` if using a standalone full Lean install.
 
 ## What is proved, and about what
 
@@ -293,3 +295,14 @@ a record.
 - Comparison against apeiron's `AxiomAudit` policy. The axioms observed are the standard three; the
   policy file was not read against them.
 - The model assumes unit costs and the Selkow objective. Custom costs are out of scope.
+
+## Linux cloud agents
+
+Set `APEIRON_HOME` to an absolute checkout containing `tools/cloud-proof/core`.
+Run `proof/compact.sh --install --models` to build the five core modules with
+one Lean worker. Run `proof/compact.sh` to build them and check all five
+extractions against `proof/gen`. The first invocation can also use
+`proof/compact.sh --install` for both steps. Translation errors stop the run.
+Byte differences, including source spans, are reported across the whole set
+and fail the command. This leaves the reference files untouched. Lake and
+Mathlib are still required to check the backend proofs.

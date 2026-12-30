@@ -377,7 +377,7 @@ def lines.first_in_block
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::first_nl]:
-    Source: '../../src/lines.rs', lines 197:0-209:1 -/
+    Source: '../../src/lines.rs', lines 198:0-210:1 -/
 def lines.first_nl (t : Slice Std.U8) : Result (Option Std.Usize) := do
   let i := Slice.len t
   if i <= 64#usize
@@ -410,7 +410,7 @@ def lines.first_nl (t : Slice Std.U8) : Result (Option Std.Usize) := do
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::last_in_block]:
-    Source: '../../src/lines.rs', lines 212:0-218:1 -/
+    Source: '../../src/lines.rs', lines 213:0-219:1 -/
 def lines.last_in_block (t : Slice Std.U8) : Result (Option Std.Usize) := do
   let n := Slice.len t
   match n.val with
@@ -429,7 +429,7 @@ def lines.last_in_block (t : Slice Std.U8) : Result (Option Std.Usize) := do
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::last_nl]:
-    Source: '../../src/lines.rs', lines 221:0-230:1 -/
+    Source: '../../src/lines.rs', lines 222:0-231:1 -/
 def lines.last_nl (t : Slice Std.U8) : Result (Option Std.Usize) := do
   let i := Slice.len t
   if i <= 64#usize
@@ -459,7 +459,7 @@ def lines.last_nl (t : Slice Std.U8) : Result (Option Std.Usize) := do
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::count_lines]:
-    Source: '../../src/lines.rs', lines 232:0-234:1 -/
+    Source: '../../src/lines.rs', lines 233:0-235:1 -/
 def lines.count_lines (t : Slice Std.U8) : Result Std.Usize := do
   let i ← lines.count_byte t 10#u8
   let b ← core.slice.Slice.is_empty t
@@ -476,11 +476,11 @@ def lines.count_lines (t : Slice Std.U8) : Result Std.Usize := do
   i + i1
 
 /-- [difffold_myers_extract::lines::SEQ_CHUNK]
-    Source: '../../src/lines.rs', lines 238:0-238:30 -/
+    Source: '../../src/lines.rs', lines 239:0-239:30 -/
 @[global_simps, irreducible] def lines.SEQ_CHUNK : Std.Usize := 4096#usize
 
 /-- [difffold_myers_extract::lines::split_seq]:
-    Source: '../../src/lines.rs', lines 241:0-251:1 -/
+    Source: '../../src/lines.rs', lines 242:0-252:1 -/
 def lines.split_seq
   (t : Slice Std.U8) (out : alloc.vec.Vec (Slice Std.U8)) :
   Result (alloc.vec.Vec (Slice Std.U8))
@@ -507,7 +507,7 @@ def lines.split_seq
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::split_into]:
-    Source: '../../src/lines.rs', lines 255:0-277:1 -/
+    Source: '../../src/lines.rs', lines 257:0-279:1 -/
 def lines.split_into
   (t : Slice Std.U8) (out : alloc.vec.Vec (Slice Std.U8)) :
   Result (alloc.vec.Vec (Slice Std.U8))
@@ -594,14 +594,14 @@ def lines.split_into
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::split_lines]:
-    Source: '../../src/lines.rs', lines 281:0-285:1
+    Source: '../../src/lines.rs', lines 283:0-287:1
     Visibility: public -/
 def lines.split_lines
   (t : Slice Std.U8) : Result (alloc.vec.Vec (Slice Std.U8)) := do
   lines.split_into t (alloc.vec.Vec.new (Slice Std.U8))
 
 /-- [difffold_myers_extract::lines::find_in_chain]:
-    Source: '../../src/lines.rs', lines 365:0-371:1 -/
+    Source: '../../src/lines.rs', lines 368:0-374:1 -/
 def lines.find_in_chain
   (reps : alloc.vec.Vec (Slice Std.U8)) (nxt : alloc.vec.Vec Std.U32)
   (k : Std.U32) (l : Slice Std.U8) :
@@ -626,7 +626,7 @@ def lines.find_in_chain
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::intern_line]:
-    Source: '../../src/lines.rs', lines 342:0-361:1 -/
+    Source: '../../src/lines.rs', lines 345:0-364:1 -/
 def lines.intern_line
   (head : alloc.vec.Vec Std.U32) (nxt : alloc.vec.Vec Std.U32)
   (reps : alloc.vec.Vec (Slice Std.U8)) (seed : Std.U64) (l : Slice Std.U8) :
@@ -659,7 +659,7 @@ def lines.intern_line
     ok (k1, reps1, head1, nxt1)
 
 /-- [difffold_myers_extract::lines::intern_all]:
-    Source: '../../src/lines.rs', lines 321:0-339:1 -/
+    Source: '../../src/lines.rs', lines 323:0-341:1 -/
 def lines.intern_all
   (xs : Slice (Slice Std.U8)) (base : Std.Usize) (head : alloc.vec.Vec Std.U32)
   (nxt : alloc.vec.Vec Std.U32) (reps : alloc.vec.Vec (Slice Std.U8))
@@ -692,7 +692,7 @@ def lines.intern_all
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::table_size]: loop body 0:
-    Source: '../../src/lines.rs', lines 313:4-315:5 -/
+    Source: '../../src/lines.rs', lines 315:4-317:5 -/
 @[rust_loop_body]
 def lines.table_size_loop.body
   (total : Std.Usize) (cap : Std.Usize) :
@@ -704,7 +704,7 @@ def lines.table_size_loop.body
   else ok (done cap)
 
 /-- [difffold_myers_extract::lines::table_size]: loop 0:
-    Source: '../../src/lines.rs', lines 313:4-315:5 -/
+    Source: '../../src/lines.rs', lines 315:4-317:5 -/
 @[rust_loop]
 def lines.table_size_loop
   (total : Std.Usize) (cap : Std.Usize) : Result Std.Usize := do
@@ -713,13 +713,13 @@ def lines.table_size_loop
     cap
 
 /-- [difffold_myers_extract::lines::table_size]:
-    Source: '../../src/lines.rs', lines 311:0-317:1 -/
+    Source: '../../src/lines.rs', lines 313:0-319:1 -/
 @[reducible]
 def lines.table_size (total : Std.Usize) : Result Std.Usize := do
   lines.table_size_loop total 2#usize
 
 /-- [difffold_myers_extract::lines::intern_seeded]:
-    Source: '../../src/lines.rs', lines 297:0-308:1 -/
+    Source: '../../src/lines.rs', lines 299:0-310:1 -/
 def lines.intern_seeded
   (a : Slice (Slice Std.U8)) (b : Slice (Slice Std.U8)) (seed : Std.U64) :
   Result ((alloc.vec.Vec Std.U32) × (alloc.vec.Vec Std.U32) × Std.Usize)
@@ -746,7 +746,7 @@ def lines.intern_seeded
   ok (ia1, ib1, n)
 
 /-- [difffold_myers_extract::lines::Algo]
-    Source: '../../src/lines.rs', lines 377:0-382:1
+    Source: '../../src/lines.rs', lines 380:0-385:1
     Visibility: public -/
 @[discriminant isize]
 inductive lines.Algo where
@@ -754,7 +754,7 @@ inductive lines.Algo where
 | Histogram : lines.Algo
 
 /-- Trait declaration: [difffold_myers_extract::lines::LineIds]
-    Source: '../../src/lines.rs', lines 398:0-402:1 -/
+    Source: '../../src/lines.rs', lines 401:0-405:1 -/
 structure lines.LineIds (Self : Type) where
   intern : Slice (Slice Std.U8) → Slice (Slice Std.U8) → Result
     ((alloc.vec.Vec Std.U32) × (alloc.vec.Vec Std.U32) × Std.Usize)
@@ -762,7 +762,7 @@ structure lines.LineIds (Self : Type) where
     lines.LineDiff
 
 /-- [difffold_myers_extract::lines::snake_back]:
-    Source: '../../src/lines.rs', lines 958:0-965:1 -/
+    Source: '../../src/lines.rs', lines 988:0-995:1 -/
 def lines.snake_back
   (a : Slice Std.U32) (b : Slice Std.U32) (x : Std.I32) (y : Std.I32) :
   Result Std.I32
@@ -804,7 +804,7 @@ def lines.snake_back
         ok (UScalar.hcast .I32 i14)
 
 /-- [difffold_myers_extract::lines::Search]
-    Source: '../../src/lines.rs', lines 577:0-587:1 -/
+    Source: '../../src/lines.rs', lines 588:0-598:1 -/
 structure lines.Search where
   a : Slice Std.U32
   b : Slice Std.U32
@@ -817,14 +817,14 @@ structure lines.Search where
   vb : Slice Std.I32
 
 /-- [difffold_myers_extract::lines::{difffold_myers_extract::lines::Search<'_0>}::ix]:
-    Source: '../../src/lines.rs', lines 590:4-592:5 -/
+    Source: '../../src/lines.rs', lines 601:4-603:5 -/
 def lines.Search.ix
   (self : lines.Search) (k : Std.I32) : Result Std.Usize := do
   let i ← self.off + k
   ok (IScalar.hcast .Usize i)
 
 /-- [difffold_myers_extract::lines::backward_one]:
-    Source: '../../src/lines.rs', lines 705:0-723:1 -/
+    Source: '../../src/lines.rs', lines 716:0-734:1 -/
 def lines.backward_one
   (s : lines.Search) (d : Std.I32) (k : Std.I32) :
   Result ((Option (Std.Usize × Std.Usize)) × lines.Search × (lines.Search
@@ -892,7 +892,7 @@ def lines.backward_one
       ok (none, { s with vb := s1 }, back)
 
 /-- [difffold_myers_extract::lines::backward_seq]:
-    Source: '../../src/lines.rs', lines 695:0-703:1 -/
+    Source: '../../src/lines.rs', lines 706:0-714:1 -/
 def lines.backward_seq
   (s : lines.Search) (d : Std.I32) (lo : Std.I32) (hi : Std.I32) :
   Result ((Option (Std.Usize × Std.Usize)) × lines.Search × (lines.Search
@@ -943,11 +943,11 @@ def lines.backward_seq
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::DIAG_BLOCK]
-    Source: '../../src/lines.rs', lines 617:0-617:27 -/
+    Source: '../../src/lines.rs', lines 628:0-628:27 -/
 @[global_simps, irreducible] def lines.DIAG_BLOCK : Std.I32 := 64#i32
 
 /-- [difffold_myers_extract::lines::backward]:
-    Source: '../../src/lines.rs', lines 680:0-692:1 -/
+    Source: '../../src/lines.rs', lines 691:0-703:1 -/
 def lines.backward
   (s : lines.Search) (d : Std.I32) (lo : Std.I32) (hi : Std.I32) :
   Result ((Option (Std.Usize × Std.Usize)) × lines.Search × (lines.Search
@@ -1011,7 +1011,7 @@ def lines.backward
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::snake]:
-    Source: '../../src/lines.rs', lines 948:0-955:1 -/
+    Source: '../../src/lines.rs', lines 978:0-985:1 -/
 def lines.snake
   (a : Slice Std.U32) (b : Slice Std.U32) (x : Std.I32) (y : Std.I32) :
   Result Std.I32
@@ -1047,7 +1047,7 @@ def lines.snake
         ok (UScalar.hcast .I32 i8)
 
 /-- [difffold_myers_extract::lines::forward_one]:
-    Source: '../../src/lines.rs', lines 660:0-678:1 -/
+    Source: '../../src/lines.rs', lines 671:0-689:1 -/
 def lines.forward_one
   (s : lines.Search) (d : Std.I32) (k : Std.I32) :
   Result ((Option (Std.Usize × Std.Usize)) × lines.Search × (lines.Search
@@ -1113,7 +1113,7 @@ def lines.forward_one
     ok (none, { s with vf := s1 }, back)
 
 /-- [difffold_myers_extract::lines::forward_seq]:
-    Source: '../../src/lines.rs', lines 650:0-658:1 -/
+    Source: '../../src/lines.rs', lines 661:0-669:1 -/
 def lines.forward_seq
   (s : lines.Search) (d : Std.I32) (lo : Std.I32) (hi : Std.I32) :
   Result ((Option (Std.Usize × Std.Usize)) × lines.Search × (lines.Search
@@ -1164,7 +1164,7 @@ def lines.forward_seq
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::forward]:
-    Source: '../../src/lines.rs', lines 635:0-647:1 -/
+    Source: '../../src/lines.rs', lines 646:0-658:1 -/
 def lines.forward
   (s : lines.Search) (d : Std.I32) (lo : Std.I32) (hi : Std.I32) :
   Result ((Option (Std.Usize × Std.Usize)) × lines.Search × (lines.Search
@@ -1228,7 +1228,7 @@ def lines.forward
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::sweep]:
-    Source: '../../src/lines.rs', lines 620:0-630:1 -/
+    Source: '../../src/lines.rs', lines 631:0-641:1 -/
 def lines.sweep
   (s : lines.Search) (d : Std.I32) (max_d : Std.I32) :
   Result ((Std.Usize × Std.Usize) × lines.Search × (lines.Search →
@@ -1331,7 +1331,7 @@ def lines.sweep
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::middle]:
-    Source: '../../src/lines.rs', lines 596:0-614:1 -/
+    Source: '../../src/lines.rs', lines 607:0-625:1 -/
 def lines.middle
   (a : Slice Std.U32) (b : Slice Std.U32) (vf : Slice Std.I32)
   (vb : Slice Std.I32) :
@@ -1369,7 +1369,7 @@ def lines.middle
   ok (p, (sweep_back s).vf, (sweep_back s).vb)
 
 /-- [difffold_myers_extract::lines::solve]:
-    Source: '../../src/lines.rs', lines 546:0-574:1 -/
+    Source: '../../src/lines.rs', lines 557:0-585:1 -/
 def lines.solve
   (a : Slice Std.U32) (b : Slice Std.U32) (ao : Std.Usize) (bo : Std.Usize)
   (ra : Slice Bool) (rb : Slice Bool) (vf : Slice Std.I32) (vb : Slice Std.I32)
@@ -1582,7 +1582,7 @@ def lines.solve
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::scatter_flags]:
-    Source: '../../src/lines.rs', lines 533:0-542:1 -/
+    Source: '../../src/lines.rs', lines 544:0-553:1 -/
 def lines.scatter_flags
   (r : Slice Bool) (pos : Slice Std.Usize) (out : Slice Bool) :
   Result (Slice Bool)
@@ -1615,7 +1615,7 @@ def lines.scatter_flags
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::compact_ids]:
-    Source: '../../src/lines.rs', lines 514:0-530:1 -/
+    Source: '../../src/lines.rs', lines 518:0-541:1 -/
 def lines.compact_ids
   (xs : Slice Std.U32) (base : Std.Usize) (other : Slice Bool)
   (keep : alloc.vec.Vec Std.U32) (pos : alloc.vec.Vec Std.Usize)
@@ -1652,7 +1652,7 @@ def lines.compact_ids
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::mark_ids]:
-    Source: '../../src/lines.rs', lines 501:0-510:1 -/
+    Source: '../../src/lines.rs', lines 505:0-514:1 -/
 def lines.mark_ids
   (xs : Slice Std.U32) (flags : Slice Bool) : Result (Slice Bool) := do
   let n := Slice.len xs
@@ -1677,7 +1677,7 @@ def lines.mark_ids
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::diff_ids]:
-    Source: '../../src/lines.rs', lines 474:0-498:1
+    Source: '../../src/lines.rs', lines 478:0-502:1
     Visibility: public -/
 def lines.diff_ids
   (a : Slice Std.U32) (b : Slice Std.U32) (n_ids : Std.Usize) :
@@ -1758,7 +1758,7 @@ def lines.diff_ids
   ok { deleted := deleted2, inserted := inserted2 }
 
 /-- [difffold_myers_extract::lines::shrink_suffix]:
-    Source: '../../src/lines.rs', lines 451:0-456:1 -/
+    Source: '../../src/lines.rs', lines 454:0-459:1 -/
 def lines.shrink_suffix
   (ro : Slice Std.U8) (q : Std.Usize) : Result Std.Usize := do
   let i := Slice.len ro
@@ -1774,7 +1774,7 @@ def lines.shrink_suffix
               i2 - 1#usize
 
 /-- [difffold_myers_extract::lines::suffix_on_line_start]:
-    Source: '../../src/lines.rs', lines 460:0-470:1 -/
+    Source: '../../src/lines.rs', lines 464:0-474:1 -/
 def lines.suffix_on_line_start
   (ro : Slice Std.U8) (rn : Slice Std.U8) (q : Std.Usize) :
   Result Std.Usize
@@ -1817,7 +1817,7 @@ def lines.suffix_on_line_start
       else ok q
 
 /-- [difffold_myers_extract::lines::line_start]:
-    Source: '../../src/lines.rs', lines 443:0-448:1 -/
+    Source: '../../src/lines.rs', lines 446:0-451:1 -/
 def lines.line_start
   (t : Slice Std.U8) (p : Std.Usize) : Result Std.Usize := do
   let s ←
@@ -1829,7 +1829,7 @@ def lines.line_start
   | some i => i + 1#usize
 
 /-- [difffold_myers_extract::lines::diff_text_core]:
-    Source: '../../src/lines.rs', lines 417:0-440:1 -/
+    Source: '../../src/lines.rs', lines 420:0-443:1 -/
 def lines.diff_text_core
   {L : Type} (LineIdsInst : lines.LineIds L) (old : Slice Std.U8)
   (new : Slice Std.U8) (algo : lines.Algo) :
@@ -1917,15 +1917,15 @@ def lines.diff_text_core
   ok { deleted := deleted1, inserted := inserted1 }
 
 /-- [difffold_myers_extract::lines::HIST_LIMIT]
-    Source: '../../src/lines.rs', lines 750:0-750:27 -/
+    Source: '../../src/lines.rs', lines 761:0-761:27 -/
 @[global_simps, irreducible] def lines.HIST_LIMIT : Std.U32 := 64#u32
 
 /-- [difffold_myers_extract::lines::HIST_DEPTH]
-    Source: '../../src/lines.rs', lines 752:0-752:29 -/
+    Source: '../../src/lines.rs', lines 763:0-763:29 -/
 @[global_simps, irreducible] def lines.HIST_DEPTH : Std.U32 := 1500#u32
 
 /-- [difffold_myers_extract::lines::Hist]
-    Source: '../../src/lines.rs', lines 753:0-761:1 -/
+    Source: '../../src/lines.rs', lines 764:0-772:1 -/
 structure lines.Hist where
   cnt : alloc.vec.Vec Std.U32
   head : alloc.vec.Vec Std.U32
@@ -1936,7 +1936,7 @@ structure lines.Hist where
   vb : alloc.vec.Vec Std.I32
 
 /-- [difffold_myers_extract::lines::Anchor]
-    Source: '../../src/lines.rs', lines 765:0-771:1 -/
+    Source: '../../src/lines.rs', lines 776:0-782:1 -/
 structure lines.Anchor where
   cnt : Std.U32
   len : Std.Usize
@@ -1945,7 +1945,7 @@ structure lines.Anchor where
   bl : Std.Usize
 
 /-- [difffold_myers_extract::lines::walk_chain]:
-    Source: '../../src/lines.rs', lines 899:0-945:1 -/
+    Source: '../../src/lines.rs', lines 929:0-975:1 -/
 def lines.walk_chain
   (a : Slice Std.U32) (b : Slice Std.U32) (h : lines.Hist) («at» : Std.U32)
   (p : (Std.Usize × Std.Usize)) (p1 : (Std.Usize × Std.Usize))
@@ -1996,7 +1996,7 @@ def lines.walk_chain
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::find_anchor]: loop body 0:
-    Source: '../../src/lines.rs', lines 880:4-893:5 -/
+    Source: '../../src/lines.rs', lines 910:4-923:5 -/
 @[rust_loop_body]
 def lines.find_anchor_loop.body
   (a : Slice Std.U32) (b : Slice Std.U32) (h : lines.Hist) (alo : Std.Usize)
@@ -2036,7 +2036,7 @@ def lines.find_anchor_loop.body
   else ok (done best)
 
 /-- [difffold_myers_extract::lines::find_anchor]: loop 0:
-    Source: '../../src/lines.rs', lines 880:4-893:5 -/
+    Source: '../../src/lines.rs', lines 910:4-923:5 -/
 @[rust_loop]
 def lines.find_anchor_loop
   (a : Slice Std.U32) (b : Slice Std.U32) (h : lines.Hist) (alo : Std.Usize)
@@ -2050,7 +2050,7 @@ def lines.find_anchor_loop
     (best, j)
 
 /-- [difffold_myers_extract::lines::find_anchor]:
-    Source: '../../src/lines.rs', lines 877:0-895:1 -/
+    Source: '../../src/lines.rs', lines 901:0-925:1 -/
 def lines.find_anchor
   (a : Slice Std.U32) (b : Slice Std.U32) (h : lines.Hist)
   (p : (Std.Usize × Std.Usize)) (p1 : (Std.Usize × Std.Usize)) :
@@ -2061,7 +2061,7 @@ def lines.find_anchor
   lines.find_anchor_loop a b h alo ahi blo bhi none blo
 
 /-- [difffold_myers_extract::lines::any_common]: loop body 0:
-    Source: '../../src/lines.rs', lines 866:4-871:5 -/
+    Source: '../../src/lines.rs', lines 890:4-895:5 -/
 @[rust_loop_body]
 def lines.any_common_loop.body
   (b : Slice Std.U32) (h : lines.Hist) (bhi : Std.Usize) (found : Bool)
@@ -2083,7 +2083,7 @@ def lines.any_common_loop.body
   else ok (done found)
 
 /-- [difffold_myers_extract::lines::any_common]: loop 0:
-    Source: '../../src/lines.rs', lines 866:4-871:5 -/
+    Source: '../../src/lines.rs', lines 890:4-895:5 -/
 @[rust_loop]
 def lines.any_common_loop
   (b : Slice Std.U32) (h : lines.Hist) (bhi : Std.Usize) (found : Bool)
@@ -2095,7 +2095,7 @@ def lines.any_common_loop
     (found, j)
 
 /-- [difffold_myers_extract::lines::any_common]:
-    Source: '../../src/lines.rs', lines 863:0-873:1 -/
+    Source: '../../src/lines.rs', lines 887:0-897:1 -/
 @[reducible]
 def lines.any_common
   (b : Slice Std.U32) (h : lines.Hist) (blo : Std.Usize) (bhi : Std.Usize) :
@@ -2104,7 +2104,7 @@ def lines.any_common
   lines.any_common_loop b h bhi false blo
 
 /-- [difffold_myers_extract::lines::unindex_a]: loop body 0:
-    Source: '../../src/lines.rs', lines 855:4-860:5 -/
+    Source: '../../src/lines.rs', lines 879:4-884:5 -/
 @[rust_loop_body]
 def lines.unindex_a_loop.body
   (a : Slice Std.U32) (ahi : Std.Usize) (h : lines.Hist) (i : Std.Usize) :
@@ -2127,7 +2127,7 @@ def lines.unindex_a_loop.body
   else ok (done h)
 
 /-- [difffold_myers_extract::lines::unindex_a]: loop 0:
-    Source: '../../src/lines.rs', lines 855:4-860:5 -/
+    Source: '../../src/lines.rs', lines 879:4-884:5 -/
 @[rust_loop]
 def lines.unindex_a_loop
   (a : Slice Std.U32) (h : lines.Hist) (ahi : Std.Usize) (i : Std.Usize) :
@@ -2138,7 +2138,7 @@ def lines.unindex_a_loop
     (h, i)
 
 /-- [difffold_myers_extract::lines::unindex_a]:
-    Source: '../../src/lines.rs', lines 853:0-861:1 -/
+    Source: '../../src/lines.rs', lines 877:0-885:1 -/
 @[reducible]
 def lines.unindex_a
   (a : Slice Std.U32) (h : lines.Hist) (alo : Std.Usize) (ahi : Std.Usize) :
@@ -2147,7 +2147,7 @@ def lines.unindex_a
   lines.unindex_a_loop a h ahi alo
 
 /-- [difffold_myers_extract::lines::index_a]: loop body 0:
-    Source: '../../src/lines.rs', lines 843:4-849:5 -/
+    Source: '../../src/lines.rs', lines 867:4-873:5 -/
 @[rust_loop_body]
 def lines.index_a_loop.body
   (a : Slice Std.U32) (ahi : Std.Usize) (h : lines.Hist) (i : Std.Usize) :
@@ -2179,7 +2179,7 @@ def lines.index_a_loop.body
   else ok (done h)
 
 /-- [difffold_myers_extract::lines::index_a]: loop 0:
-    Source: '../../src/lines.rs', lines 843:4-849:5 -/
+    Source: '../../src/lines.rs', lines 867:4-873:5 -/
 @[rust_loop]
 def lines.index_a_loop
   (a : Slice Std.U32) (h : lines.Hist) (ahi : Std.Usize) (i : Std.Usize) :
@@ -2190,7 +2190,7 @@ def lines.index_a_loop
     (h, i)
 
 /-- [difffold_myers_extract::lines::index_a]:
-    Source: '../../src/lines.rs', lines 841:0-850:1 -/
+    Source: '../../src/lines.rs', lines 865:0-874:1 -/
 @[reducible]
 def lines.index_a
   (a : Slice Std.U32) (h : lines.Hist) (alo : Std.Usize) (ahi : Std.Usize) :
@@ -2199,7 +2199,7 @@ def lines.index_a
   lines.index_a_loop a h ahi alo
 
 /-- [difffold_myers_extract::lines::hist_fallback]:
-    Source: '../../src/lines.rs', lines 827:0-838:1 -/
+    Source: '../../src/lines.rs', lines 845:0-862:1 -/
 def lines.hist_fallback
   (a : Slice Std.U32) (b : Slice Std.U32) (h : lines.Hist)
   (p : (Std.Usize × Std.Usize)) (p1 : (Std.Usize × Std.Usize)) :
@@ -2225,7 +2225,7 @@ def lines.hist_fallback
   ok { h with del := v, ins := v1, vf := v2, vb := v3 }
 
 /-- [difffold_myers_extract::lines::hist]:
-    Source: '../../src/lines.rs', lines 794:0-824:1 -/
+    Source: '../../src/lines.rs', lines 805:0-842:1 -/
 def lines.hist
   (a : Slice Std.U32) (b : Slice Std.U32) (h : lines.Hist)
   (p : (Std.Usize × Std.Usize)) (p1 : (Std.Usize × Std.Usize))
@@ -2306,7 +2306,7 @@ def lines.hist
 partial_fixpoint
 
 /-- [difffold_myers_extract::lines::diff_histogram_ids]:
-    Source: '../../src/lines.rs', lines 776:0-792:1
+    Source: '../../src/lines.rs', lines 787:0-803:1
     Visibility: public -/
 def lines.diff_histogram_ids
   (a : Slice Std.U32) (b : Slice Std.U32) (n_ids : Std.Usize) :

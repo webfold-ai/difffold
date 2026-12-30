@@ -31,7 +31,7 @@ theorem after_row (C : Ctx O inst) (v : alloc.vec.Vec Std.U32) (plo : Std.Usize)
     (hv0 : 0 < v.length) (hvs : plo.val + v.length ≤ C.g.m + 1)
     (hvv : ∀ t < v.length, v.val[t]!.val = enc (C.g.P C.h C.tau.val i (plo.val + t)))
     (htail : ∀ j', plo.val + v.length ≤ j' → j' ≤ C.g.m → C.g.P C.h C.tau.val i j' = none) :
-    kernel.trim_row v plo ⦃ r =>
+    kernel.trim_row (alloc.vec.Vec.deref v) plo ⦃ r =>
       match r with
       | none => AllNone C i
       | some row => RowOK C row i ⦄ := by

@@ -326,7 +326,7 @@ def lines.first_in_block
 partial_fixpoint
 
 /-- [difffold_lines_extract::lines::last_in_block]:
-    Source: '../../src/lines.rs', lines 212:0-218:1 -/
+    Source: '../../src/lines.rs', lines 213:0-219:1 -/
 def lines.last_in_block (t : Slice Std.U8) : Result (Option Std.Usize) := do
   let n := Slice.len t
   match n.val with
