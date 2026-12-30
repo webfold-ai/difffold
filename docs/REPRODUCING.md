@@ -5,9 +5,7 @@ needs an OmniDiff checkout and the tree-sitter parsers. The README section "Prov
 results" says which files record their machine and toolchain; for the others, a re-run gives new numbers,
 not a confirmation of the recorded ones.
 
-- `harness/run_all.sh` takes its paths from environment variables. Set `DIFFS`, `OMNI` and `OMNI_SRC`
-  to your own locations. The defaults are the paths on the machine where the results were recorded,
-  and they will not exist elsewhere.
+- `harness/run_all.sh` requires explicit `DIFFS`, `BASELINE`, `OMNI`, `OMNI_SRC` and `DFT` inputs. Optional `GUMTREE`, `APTED_WORKER` and `DIFFSITTER` are recorded as available or unavailable. Build uses the root workspace lock and explicit target directory. Outputs go to a new run directory under `harness/runs/` (override `RESULTS_DIR`), and tags cannot overwrite existing runs. Requested unavailable tools fail selection instead of silently measuring a different set.
 - `proof/run1.sh` contains a machine-specific path to a Lean toolchain and to the build directory.
   It is a development helper, not a CI step.
 - `harness/results/tools-*.tsv` record the path of the `dfold-cli` binary used on the recording
@@ -18,6 +16,8 @@ not a confirmation of the recorded ones.
 The machine used for the cost measurements is recorded in `harness/results/machine.txt`.
 
 ## Accuracy, speed and the refinement (current)
+
+`paired_speed.py --timeout 120` retains one JSONL attempt record per arm, including failures, plus fixture totals. CSV contains only complete pairs and exits nonzero for incomplete pairs. Inspect the sidecar before quoting any ratios. Existing historical results are unchanged. Compare only matched objectives and retain negative outcomes.
 
 `paper/paper.md`, section 8, lists the commands. In short: `harness/accuracy.sh` regenerates
 `results/accuracy/` (scorer output, ablation, split halves, bootstrap, `machine.txt`); `harness/dev_sweep.sh`

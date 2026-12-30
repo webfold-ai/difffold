@@ -7,10 +7,41 @@
 
 use crate::lines::{diff_text_with, split_lines, Algo};
 
-enum Op {
-    Eq(usize, usize),
-    Del(usize),
-    Ins(usize),
+// A cursor tracks consumed lines on each side. Unlike the old Op vector,
+// it does not allocate a record per unchanged line.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+struct Cursor {
+    a: usize,
+    b: usize,
+}
+
+impl Cursor {
+    fn done(self, d: &crate::lines::LineDiff) -> bool {
+        self.a == d.deleted.len() && self.b == d.inserted.len()
+    }
+
+    // Same ordering as the original renderer: deletions before insertions.
+    fn step(&mut self, d: &crate::lines::LineDiff) -> u8 {
+        if self.a < d.deleted.len() && d.deleted[self.a] {
+            self.a += 1;
+            b'-'
+        } else if self.b < d.inserted.len() && d.inserted[self.b] {
+            self.b += 1;
+            b'+'
+        } else {
+            self.a += 1;
+            self.b += 1;
+            b' '
+        }
+    }
+
+    fn context_before(self, n: usize) -> Self {
+        Self { a: self.a - n, b: self.b - n }
+    }
+
+    fn context_after(self, n: usize) -> Self {
+        Self { a: self.a + n, b: self.b + n }
+    }
 }
 
 /// Whether the file is modified, created or deleted.
@@ -69,31 +100,16 @@ pub fn unified_with(
     kind: Kind,
     mode: &str,
 ) -> Vec<u8> {
+    // Identical modifications have no output: skip both the edit search and
+    // the full line split. Empty create/delete still need a mode header.
+    if kind == Kind::Modify && old == new {
+        return Vec::new();
+    }
     let d = diff_text_with(old, new, algo);
     let (la, lb) = (split_lines(old), split_lines(new));
-    let mut ops = Vec::with_capacity(la.len().max(lb.len()));
-    let (mut i, mut j) = (0, 0);
-    while i < la.len() || j < lb.len() {
-        if i < la.len() && d.deleted[i] {
-            ops.push(Op::Del(i));
-            i += 1;
-        } else if j < lb.len() && d.inserted[j] {
-            ops.push(Op::Ins(j));
-            j += 1;
-        } else {
-            ops.push(Op::Eq(i, j));
-            i += 1;
-            j += 1;
-        }
-    }
-    let changed: Vec<usize> = ops
-        .iter()
-        .enumerate()
-        .filter(|(_, o)| !matches!(o, Op::Eq(..)))
-        .map(|(k, _)| k)
-        .collect();
+    let changed = d.deleted.iter().any(|x| *x) || d.inserted.iter().any(|x| *x);
     let mut w: Vec<u8> = Vec::new();
-    if changed.is_empty() && kind == Kind::Modify {
+    if !changed && kind == Kind::Modify {
         return w;
     }
     let (qa, qb) = (quote_path("a/", name), quote_path("b/", name));
@@ -102,72 +118,100 @@ pub fn unified_with(
         Kind::Modify => w.extend_from_slice(format!("--- {qa}\n+++ {qb}\n").as_bytes()),
         Kind::Create => {
             w.extend_from_slice(format!("new file mode {mode}\n").as_bytes());
-            if !changed.is_empty() {
+            if changed {
                 w.extend_from_slice(format!("--- /dev/null\n+++ {qb}\n").as_bytes());
             }
         }
         Kind::Delete => {
             w.extend_from_slice(format!("deleted file mode {mode}\n").as_bytes());
-            if !changed.is_empty() {
+            if changed {
                 w.extend_from_slice(format!("--- {qa}\n+++ /dev/null\n").as_bytes());
             }
         }
     }
-    let mut s = 0;
-    while s < changed.len() {
-        let mut e = s;
-        while e + 1 < changed.len() && changed[e + 1] - changed[e] - 1 <= 2 * ctx {
-            e += 1;
-        }
-        let lo = changed[s].saturating_sub(ctx);
-        let hi = (changed[e] + ctx + 1).min(ops.len());
-        let (mut a0, mut b0, mut ac, mut bc) = (None, None, 0usize, 0usize);
-        for op in &ops[lo..hi] {
-            match op {
-                Op::Eq(x, y) => {
-                    a0.get_or_insert(*x);
-                    b0.get_or_insert(*y);
-                    ac += 1;
-                    bc += 1;
+    let mut cursor = Cursor::default();
+    let merge_gap = ctx.saturating_mul(2);
+    while !cursor.done(&d) {
+        // Find the next edit, retaining up to ctx unchanged lines before it.
+        let mut leading = 0usize;
+        let start = loop {
+            if cursor.done(&d) {
+                return w;
+            }
+            let before = cursor;
+            if cursor.step(&d) != b' ' {
+                break before.context_before(leading.min(ctx));
+            }
+            leading += 1;
+        };
+        // Find the final edit in this hunk. A gap of at most 2*ctx equal
+        // lines merges two edits. Scan at most that gap past the last edit;
+        // the following outer iteration resumes at the actual hunk end.
+        let mut last_edit = cursor;
+        let mut gap = 0usize;
+        while !cursor.done(&d) {
+            if cursor.step(&d) == b' ' {
+                gap += 1;
+                if gap > merge_gap {
+                    break;
                 }
-                Op::Del(x) => {
-                    a0.get_or_insert(*x);
-                    ac += 1;
-                }
-                Op::Ins(y) => {
-                    b0.get_or_insert(*y);
-                    bc += 1;
-                }
+            } else {
+                last_edit = cursor;
+                gap = 0;
             }
         }
-        let first_a = a0.unwrap_or_else(|| {
-            ops[..lo]
-                .iter()
-                .filter(|o| !matches!(o, Op::Ins(_)))
-                .count()
-        });
-        let first_b = b0.unwrap_or_else(|| {
-            ops[..lo]
-                .iter()
-                .filter(|o| !matches!(o, Op::Del(_)))
-                .count()
-        });
-        let fa = if ac == 0 { first_a } else { first_a + 1 };
-        let fb = if bc == 0 { first_b } else { first_b + 1 };
+        let end = last_edit.context_after(gap.min(ctx));
+        let ac = end.a - start.a;
+        let bc = end.b - start.b;
+        let fa = if ac == 0 { start.a } else { start.a + 1 };
+        let fb = if bc == 0 { start.b } else { start.b + 1 };
         w.extend_from_slice(format!("@@ -{fa},{ac} +{fb},{bc} @@\n").as_bytes());
-        for op in &ops[lo..hi] {
-            let (tag, line) = match op {
-                Op::Eq(x, _) => (b' ', la[*x]),
-                Op::Del(x) => (b'-', la[*x]),
-                Op::Ins(y) => (b'+', lb[*y]),
-            };
+        let mut emit = start;
+        while emit != end {
+            let before = emit;
+            let tag = emit.step(&d);
+            let line = if tag == b'+' { lb[before.b] } else { la[before.a] };
             w.push(tag);
             w.extend_from_slice(line);
             if line.last() != Some(&b'\n') {
                 w.extend_from_slice(b"\n\\ No newline at end of file\n");
             }
         }
-        s = e + 1;
+        cursor = end;
     }
     w
+}
+
+#[cfg(test)]
+mod render_tests {
+    use super::*;
+
+    #[test]
+    fn zero_context_offsets_for_disjoint_insertions_and_deletions() {
+        let old = b"a\nb\nc\nd\ne\n";
+        let new = b"X\na\nb\nd\ne\nY\n";
+        let patch = unified(old, new, "file", 0, Algo::Minimal);
+        assert_eq!(patch, b"diff --git a/file b/file\n--- a/file\n+++ b/file\n@@ -0,0 +1,1 @@\n+X\n@@ -3,1 +3,0 @@\n-c\n@@ -5,0 +6,1 @@\n+Y\n");
+    }
+
+    #[test]
+    fn context_merges_at_exact_boundary_and_splits_past_it() {
+        let a = b"a\nb\nc\nd\ne\nf\ng\nh\ni\n";
+        let b = b"A\nb\nc\nD\ne\nf\ng\nH\ni\n";
+        let s = String::from_utf8(unified(a, b, "file", 1, Algo::Minimal)).unwrap();
+        assert_eq!(s.matches("@@ -").count(), 2);
+        assert!(s.contains("@@ -1,5 +1,5 @@"));
+        assert!(s.contains("@@ -7,3 +7,3 @@"));
+        let all = String::from_utf8(unified(a, b, "file", usize::MAX, Algo::Minimal)).unwrap();
+        assert_eq!(all.matches("@@ -").count(), 1);
+    }
+
+    #[test]
+    fn unchanged_and_empty_mode_headers() {
+        assert!(unified(b"foo", b"foo", "file", 3, Algo::Minimal).is_empty());
+        assert_eq!(unified_with(b"", b"", "file", 3, Algo::Minimal, Kind::Create, "100644"),
+            b"diff --git a/file b/file\nnew file mode 100644\n");
+        assert_eq!(unified_with(b"", b"", "file", 3, Algo::Minimal, Kind::Delete, "100644"),
+            b"diff --git a/file b/file\ndeleted file mode 100644\n");
+    }
 }
