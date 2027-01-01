@@ -16,18 +16,25 @@ jobs:
     runs-on: ubuntu-latest
     env:
       CARGO_TERM_COLOR: always
-      # The MSRV is the pinned toolchain below; the crate declares rust-version = "1.89".
-      TOOLCHAIN: "1.89.0"
+      MSRV: "1.89.0"
+      # harness/rust enables ts. Locked tree-sitter 0.27.2 needs Rust 1.90.
+      TOOLCHAIN: "1.90.0"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install toolchain
+      - name: Install package MSRV
+        run: rustup toolchain install "$MSRV" --profile minimal --component rustfmt
+      - name: Install workspace toolchain
         run: rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustfmt --component clippy
       - name: Test the memory guard
         run: bash tools/test-ci-memory.sh
       - name: Check formatting
-        run: bash tools/ci-memory.sh cargo +"$TOOLCHAIN" fmt --all -- --check
+        run: bash tools/ci-memory.sh cargo +"$MSRV" fmt --all -- --check
+      - name: Test dispatcher and process contract at MSRV
+        run: rustup run "$MSRV" bash tools/locked-transfer.sh
+      - name: Check default features at MSRV
+        run: bash tools/ci-memory.sh cargo +"$MSRV" check --locked -p difffold
       - name: Build
         run: bash tools/ci-memory.sh cargo +"$TOOLCHAIN" build --locked --workspace --all-targets
       - name: Test
