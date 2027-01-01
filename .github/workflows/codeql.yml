@@ -36,7 +36,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Rust toolchain
-        run: rustup toolchain install 1.89.0 --profile minimal
+        run: bash tools/ci-memory.sh rustup toolchain install 1.89.0 --profile minimal
       - name: Initialize CodeQL
         uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
