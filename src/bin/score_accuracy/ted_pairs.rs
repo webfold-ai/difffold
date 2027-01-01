@@ -6,7 +6,7 @@ use difffold::ts::{Tree, NIL};
 use std::collections::HashMap;
 
 /// Optimal general tree edit mapping (deleting a node promotes its children) as preorder index pairs.
-pub fn ted_pairs(bt: &Tree, at: &Tree) -> Vec<(u32, u32)> {
+pub fn ted_pairs<'tree>(bt: &Tree<'tree>, at: &Tree<'tree>) -> Vec<(u32, u32)> {
     // Iterative postorder numbering: `order[k]` is the preorder index of the k-th node in postorder.
     let post = |t: &Tree| -> (Vec<u32>, Vec<u32>) {
         let (mut order, mut stack) = (Vec::with_capacity(t.kind.len()), vec![(0u32, 0usize)]);
@@ -25,8 +25,8 @@ pub fn ted_pairs(bt: &Tree, at: &Tree) -> Vec<(u32, u32)> {
         (order, pos)
     };
     let kinds_on = std::env::var("DFOLD_KINDS").is_ok();
-    let mut kind_ids: HashMap<&'static str, u32> = HashMap::new();
-    let mut build = |t: &Tree, order: &[u32], pos: &[u32]| -> PostTree {
+    let mut kind_ids: HashMap<&'tree str, u32> = HashMap::new();
+    let mut build = |t: &Tree<'tree>, order: &[u32], pos: &[u32]| -> PostTree {
         let label: Vec<u32> = order.iter().map(|&v| t.label[v as usize]).collect();
         let kids: Vec<Vec<u32>> = order
             .iter()

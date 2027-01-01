@@ -41,8 +41,8 @@ impl Interner {
 
 /// A tree-sitter tree flattened to preorder arrays.
 #[derive(Default)]
-pub struct Tree {
-    pub kind: Vec<&'static str>,
+pub struct Tree<'tree> {
+    pub kind: Vec<&'tree str>,
     pub parent: Vec<u32>,
     pub kids: Vec<Vec<u32>>,
     pub id: Vec<Id>,
@@ -74,12 +74,12 @@ pub fn is_visible(n: Node, src: &[u8]) -> bool {
 }
 
 /// Converts a tree-sitter subtree into the arena and into `t`, returning its id.
-pub fn convert(
-    n: Node,
+pub fn convert<'tree>(
+    n: Node<'tree>,
     src: &[u8],
     arena: &mut Arena,
     it: &mut Interner,
-    t: &mut Tree,
+    t: &mut Tree<'tree>,
     parent: u32,
 ) -> Id {
     let idx = u32::try_from(t.kind.len()).unwrap();
