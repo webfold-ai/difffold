@@ -22,7 +22,26 @@ remote fetch, or delta chains. Preserve independent base retention.
 This is an opt-in binary copy/literal transfer path, not an RFC 3284
 VCDIFF encoder. Use a separately installed upstream Xdelta tool for
 interoperable VCDIFF where needed; do not treat two delta formats as
-interchangeable. Seeded Rust command-dispatch test added; no Rust compiler
-available in the current environment, so not compiled or integration
-tested. Existing text/tree modes are not intentionally changed. No
-production or performance claim.
+interchangeable.
+
+On Unix the transfer replaces the wrapper process, preserving stdout,
+stderr, the PID, exit codes and signals. Other platforms wait for the
+child and propagate its exit code. A failed invocation can follow a
+successful hard link (for example if the caller cannot receive the pin).
+Check the destination against independent pins before deciding to retry.
+Never delete a racing writer's destination.
+
+## Native checks
+
+```sh
+CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_CODEGEN_UNITS=512 \
+  cargo test --locked -j1 -p difffold --lib --bin dfdiff --test binary_process
+python3 ../wirefold/verification/transfer/contract.py target/debug/dfdiff /path/to/wirefold-inventory
+```
+
+The targeted locked Linux build passed two library tests, one parser test
+and the Unix process test on Rust 1.101.0. The process test covers all
+three operations, exact argument boundaries, short argument lists,
+spawn failure, stderr, status 37 and SIGTERM. The second command passed
+against an isolated release build of the Wirefold inventory CLI. See
+webfold-ai/wirefold#45 for the paired workloads and build scope.

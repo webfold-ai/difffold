@@ -18,7 +18,9 @@ fn binary_command(args: &[String]) -> Option<Result<(&str, &str, &[String]), &'s
         _ => return None,
     };
     if args.len() != count + 3 || args[1] != "--wirefold-bin" || args[2].is_empty() {
-        return Some(Err("binary mode requires --wirefold-bin PATH and exact positional arguments"));
+        return Some(Err(
+            "binary mode requires --wirefold-bin PATH and exact positional arguments",
+        ));
     }
     Some(Ok((&args[2], operation, &args[3..])))
 }
@@ -28,9 +30,18 @@ fn main() {
     if let Some(command) = binary_command(&args) {
         match command {
             Ok((executable, operation, rest)) => {
-                let status = std::process::Command::new(executable).arg(operation).args(rest).status();
-                match status {
-                    Ok(status) if status.success() => return,
+                let mut child = std::process::Command::new(executable);
+                child.arg(operation).args(rest);
+                // Keep cancellation and the publication lifetime attached to
+                // the caller's PID. A killed wrapper must not orphan a writer.
+                #[cfg(unix)]
+                {
+                    use std::os::unix::process::CommandExt;
+                    let error = child.exec();
+                    eprintln!("native Wirefold transfer failed: {error}");
+                }
+                #[cfg(not(unix))]
+                match child.status() {
                     Ok(status) => std::process::exit(status.code().unwrap_or(1)),
                     Err(error) => eprintln!("native Wirefold transfer failed: {error}"),
                 }
@@ -95,10 +106,22 @@ mod binary_tests {
     #[test]
     fn dispatch_is_explicit_and_does_not_change_text_modes() {
         let args = |values: &[&str]| values.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
-        let good = args(&["--binary-pack","--wirefold-bin","/path/to/wirefold-inventory","old","new","out"]);
+        let good = args(&[
+            "--binary-pack",
+            "--wirefold-bin",
+            "/path/to/wirefold-inventory",
+            "old",
+            "new",
+            "out",
+        ]);
         let (exe, op, files) = binary_command(&good).unwrap().unwrap();
-        assert_eq!((exe,op,files.len()),("/path/to/wirefold-inventory","delta-pack",3));
-        assert!(binary_command(&args(&["--binary-apply","old","out"])).unwrap().is_err());
-        assert!(binary_command(&args(&["--histogram","old","new"])).is_none());
+        assert_eq!(
+            (exe, op, files.len()),
+            ("/path/to/wirefold-inventory", "delta-pack", 3)
+        );
+        assert!(binary_command(&args(&["--binary-apply", "old", "out"]))
+            .unwrap()
+            .is_err());
+        assert!(binary_command(&args(&["--histogram", "old", "new"])).is_none());
     }
 }
