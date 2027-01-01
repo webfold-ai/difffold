@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+source "$(dirname "$0")/../tools/ci-memory.sh" || exit 1
 # Charon -> Aeneas extraction of the REAL src/lines.rs search (included by #[path] in extract-myers/lib.rs).
 #   AENEAS_HOME=... ./extract-real.sh   -> gen/difffold_real.llbc, gen/lean-real/DifffoldReal.lean, gen/RECEIPT-real.txt
 set -euo pipefail

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+source "$(dirname "$0")/../tools/ci-memory.sh" || exit 1
 # Stage 3 and the proofs for the ted extraction (gen/lean-ted/DifffoldTed.lean, from the real src/ted.rs, see extract-lines.sh).
 #   LEAN_WS=/path/to/aeneas/backends/lean ./check-ted.sh Basic Lml ...
 # Needs Lean 4.31.0 on PATH and a Lake workspace with the Aeneas library built (stock release, not

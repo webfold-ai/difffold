@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+source "$(dirname "$0")/../tools/ci-memory.sh" || exit 1
 # Compile proof/Myers/<Name>.lean files in the order given, with plain Lean 4.31.0 (core only, no Mathlib).
 # Oleans go to proof/build-myers/ only.   usage: ./run-myers.sh Lcs Script ...
 set -euo pipefail

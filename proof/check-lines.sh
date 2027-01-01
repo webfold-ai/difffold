@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+source "$(dirname "$0")/../tools/ci-memory.sh" || exit 1
 # Stage 3 and the proofs for the lines/ted extraction (gen/lean-lines, gen/lean-ted).
 #   LEAN_WS=/path/to/aeneas/backends/lean-with-mathlib-cache ./check-lines.sh [--gen] Common FirstNl ...
 # --gen also elaborates gen/lean-ted/DifffoldTed.lean (the ted_core extraction; check-ted.sh does the same and runs the Ted proofs). Each named module

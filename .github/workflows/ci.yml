@@ -28,9 +28,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Install package MSRV
-        run: rustup toolchain install "$MSRV" --profile minimal --component rustfmt
+        run: bash tools/ci-memory.sh rustup toolchain install "$MSRV" --profile minimal --component rustfmt
       - name: Install workspace toolchain
-        run: rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustfmt --component clippy
+        run: bash tools/ci-memory.sh rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustfmt --component clippy
       - name: Test the memory guard
         run: bash tools/test-ci-memory.sh
       - name: Check formatting
@@ -60,7 +60,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Rust
-        run: rustup toolchain install stable --profile minimal --component clippy --target wasm32-unknown-unknown
+        run: bash tools/ci-memory.sh rustup toolchain install stable --profile minimal --component clippy --target wasm32-unknown-unknown
       - name: Clippy
         run: bash tools/ci-memory.sh cargo clippy --locked -p difffold_bindings --features python --all-targets -- -D warnings
       - name: Rust tests (includes real git apply)
@@ -74,4 +74,4 @@ jobs:
       - name: WebAssembly module and its tests
         run: |
           bash tools/ci-memory.sh difffold_bindings/scripts/build-wasm.sh
-          node difffold_bindings/tests/wasm/test.mjs
+          bash tools/ci-memory.sh node difffold_bindings/tests/wasm/test.mjs

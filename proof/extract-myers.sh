@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+source "$(dirname "$0")/../tools/ci-memory.sh" || exit 1
 # Charon -> Aeneas extraction of the closure-free copies of the pure pieces of the line search
 # (extract/myers_core.rs), separate outputs from extract-lines.sh:
 #   gen/difffold_myers.llbc, gen/lean-myers/DifffoldMyers.lean, gen/RECEIPT-myers.txt.
