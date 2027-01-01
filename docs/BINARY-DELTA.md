@@ -49,13 +49,20 @@ Never delete a racing writer's destination.
 
 ## Locked checks on a memory-limited host
 
+Use the same Linux cgroup v2 limits as Apeiron #157 for each build and
+its children. The guard verifies a 6 GiB reclaim threshold, 8 GiB RAM cap
+and 12 GiB swap ceiling or tighter limits before invoking Cargo. It does
+not allocate swap or reserve RAM. Run phases sequentially. Use a bounded
+group, delegated systemd user scope or GitHub-hosted Ubuntu runner.
+Without enforcement the launcher exits before compilation. Bare Cargo
+commands bypass the guard.
+
 For dfdiff alone, omit the tree engine. This builds the same source for
 line diffs and all three binary commands. Normal builds keep trees enabled.
 The ts feature also enables trees. The worker is still a separate executable.
 
 ```sh
-cargo build --locked --release -p difffold --no-default-features --bin dfdiff
-cargo test --locked --release -p difffold --no-default-features --bin dfdiff --test binary_process
+bash tools/locked-transfer.sh
 python3 ../wirefold/verification/transfer/dense.py target/release/dfdiff "$WF"
 ```
 
@@ -63,9 +70,9 @@ Use the default features for the full tree tests.
 
 ```sh
 CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_CODEGEN_UNITS=512 \
-  cargo test --locked -j1 -p difffold --lib --tests
+  bash tools/ci-memory.sh cargo test --locked -j1 -p difffold --lib --tests
 CARGO_PROFILE_RELEASE_DEBUG=0 CARGO_INCREMENTAL=0 \
-  cargo --config profile.release.package.apeiron.opt-level=0 \
+  bash tools/ci-memory.sh cargo --config profile.release.package.apeiron.opt-level=0 \
   --config profile.release.package.apeiron.codegen-units=512 \
   build --locked -j1 --release -p difffold --bin dfdiff
 python3 ../wirefold/verification/transfer/contract.py target/release/dfdiff "$WF"
@@ -78,7 +85,7 @@ boundaries, format selection, short argument lists, spawn failure, stderr,
 status 37 and SIGTERM. See [Wirefold #45](https://github.com/webfold-ai/wirefold/pull/45)
 for the decoder, publication controls, paired timings and upstream checks.
 
-On Linux x86-64 with Rust 1.101.0 these commands passed 61 package
+Before adding the guard, the Linux x86-64 run with Rust 1.101.0 passed 61 package
 tests, built the release dispatcher and exercised both actual Wirefold
 formats end to end. Explicit selection overrode a conflicting environment
 in both directions. No workspace-wide or optional parser test result
@@ -93,7 +100,7 @@ Difffold test exercises those boundaries through the actual CLI.
 
 ```sh
 WIREFOLD_INVENTORY="$WF" CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0 \
-  CARGO_PROFILE_DEV_CODEGEN_UNITS=512 cargo test --locked -j1 -p difffold \
+  CARGO_PROFILE_DEV_CODEGEN_UNITS=512 bash tools/ci-memory.sh cargo test --locked -j1 -p difffold \
   --test binary_refinement -- --ignored
 ```
 

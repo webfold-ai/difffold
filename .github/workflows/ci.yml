@@ -24,18 +24,20 @@ jobs:
           persist-credentials: false
       - name: Install toolchain
         run: rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustfmt --component clippy
+      - name: Test the memory guard
+        run: bash tools/test-ci-memory.sh
       - name: Check formatting
-        run: cargo +"$TOOLCHAIN" fmt --all -- --check
+        run: bash tools/ci-memory.sh cargo +"$TOOLCHAIN" fmt --all -- --check
       - name: Build
-        run: cargo +"$TOOLCHAIN" build --locked --workspace --all-targets
+        run: bash tools/ci-memory.sh cargo +"$TOOLCHAIN" build --locked --workspace --all-targets
       - name: Test
-        run: cargo +"$TOOLCHAIN" test --locked --workspace
+        run: bash tools/ci-memory.sh cargo +"$TOOLCHAIN" test --locked --workspace
       - name: Test with tree-sitter parsers (ts feature)
-        run: cargo +"$TOOLCHAIN" test --locked -p difffold --features ts
+        run: bash tools/ci-memory.sh cargo +"$TOOLCHAIN" test --locked -p difffold --features ts
       - name: Clippy
-        run: cargo +"$TOOLCHAIN" clippy --locked --workspace --all-targets -- -D warnings
+        run: bash tools/ci-memory.sh cargo +"$TOOLCHAIN" clippy --locked --workspace --all-targets -- -D warnings
       - name: Fuzz target contracts (seeded)
-        run: cargo +"$TOOLCHAIN" test --locked --manifest-path fuzz/Cargo.toml
+        run: bash tools/ci-memory.sh cargo +"$TOOLCHAIN" test --locked --manifest-path fuzz/Cargo.toml
 
   language-bindings:
     name: Python and WebAssembly bindings
@@ -49,16 +51,16 @@ jobs:
       - name: Install Rust
         run: rustup toolchain install stable --profile minimal --component clippy --target wasm32-unknown-unknown
       - name: Clippy
-        run: cargo clippy --locked -p difffold_bindings --features python --all-targets -- -D warnings
+        run: bash tools/ci-memory.sh cargo clippy --locked -p difffold_bindings --features python --all-targets -- -D warnings
       - name: Rust tests (includes real git apply)
-        run: cargo test --locked -p difffold_bindings
+        run: bash tools/ci-memory.sh cargo test --locked -p difffold_bindings
       - name: Python extension and its tests
-        run: difffold_bindings/scripts/test-python.sh
+        run: bash tools/ci-memory.sh difffold_bindings/scripts/test-python.sh
       - name: Install the wasm-bindgen CLI at the locked version
         run: |
           v="$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | sed -n 's/^version = "\(.*\)"/\1/p')"
-          cargo install --locked wasm-bindgen-cli --version "$v"
+          bash tools/ci-memory.sh cargo install --locked wasm-bindgen-cli --version "$v"
       - name: WebAssembly module and its tests
         run: |
-          difffold_bindings/scripts/build-wasm.sh
+          bash tools/ci-memory.sh difffold_bindings/scripts/build-wasm.sh
           node difffold_bindings/tests/wasm/test.mjs
