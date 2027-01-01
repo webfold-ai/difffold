@@ -92,7 +92,7 @@ mod imp {
                 .or_insert(next);
             return arena.mk(l, &[]);
         }
-        let mut kids = Vec::with_capacity(n.child_count());
+        let mut kids = Vec::with_capacity(n.child_count() as usize);
         let mut c = n.walk();
         for ch in n.children(&mut c) {
             kids.push(convert(ch, src, arena, it));

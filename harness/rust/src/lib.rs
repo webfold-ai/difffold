@@ -62,7 +62,7 @@ pub fn convert(n: Node, src: &[u8], arena: &mut Arena, it: &mut Interner) -> Id 
         let l = it.label(n.kind_id(), Some(&src[n.byte_range()]));
         return arena.mk(l, &[]);
     }
-    let mut kids = Vec::with_capacity(n.child_count());
+    let mut kids = Vec::with_capacity(n.child_count() as usize);
     let mut c = n.walk();
     for ch in n.children(&mut c) {
         kids.push(convert(ch, src, arena, it));
@@ -104,7 +104,7 @@ fn go(n: Node, src: &[u8], it: &mut Interner, f: &mut Flat) -> u32 {
     let (l, kids) = if n.child_count() == 0 {
         (it.label(n.kind_id(), Some(&src[n.byte_range()])), vec![])
     } else {
-        let mut kids = Vec::with_capacity(n.child_count());
+        let mut kids = Vec::with_capacity(n.child_count() as usize);
         let mut c = n.walk();
         for ch in n.children(&mut c) {
             kids.push(go(ch, src, it, f));
