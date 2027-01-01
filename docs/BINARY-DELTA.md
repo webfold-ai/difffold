@@ -54,8 +54,12 @@ its children. The guard verifies a 6 GiB reclaim threshold, 8 GiB RAM cap
 and 12 GiB swap ceiling or tighter limits before invoking Cargo. It does
 not allocate swap or reserve RAM. Run phases sequentially. Use a bounded
 group, delegated systemd user scope or GitHub-hosted Ubuntu runner.
-Without enforcement the launcher exits before compilation. Bare Cargo
-commands bypass the guard.
+Without enforcement the launcher exits before compilation. Cargo in this
+checkout requires a verified scope for rustc and Linux test processes.
+Wrap the entire invocation with `bash tools/ci-memory.sh cargo ...` so
+the compiler, build scripts and tests share one phase budget. Proof
+launchers use the same guard. Prefix direct Lean and Lake commands with
+`bash tools/ci-memory.sh` as well.
 
 For dfdiff alone, omit the tree engine. This builds the same source for
 line diffs and all three binary commands. Normal builds keep trees enabled.
