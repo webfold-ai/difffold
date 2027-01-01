@@ -7,8 +7,38 @@
 use difffold::lines::Algo;
 use std::io::Write;
 
+// The binary data path has a single owner: the explicitly configured native
+// Wirefold executable, using its pinned upstream FastCDC implementation.
+fn binary_command(args: &[String]) -> Option<Result<(&str, &str, &[String]), &'static str>> {
+    let mode = args.first()?.as_str();
+    let (operation, count) = match mode {
+        "--binary-plan" => ("chunk-plan", 1),
+        "--binary-pack" => ("delta-pack", 3),
+        "--binary-apply" => ("delta-apply", 6),
+        _ => return None,
+    };
+    if args.len() != count + 3 || args[1] != "--wirefold-bin" || args[2].is_empty() {
+        return Some(Err("binary mode requires --wirefold-bin PATH and exact positional arguments"));
+    }
+    Some(Ok((&args[2], operation, &args[3..])))
+}
+
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(command) = binary_command(&args) {
+        match command {
+            Ok((executable, operation, rest)) => {
+                let status = std::process::Command::new(executable).arg(operation).args(rest).status();
+                match status {
+                    Ok(status) if status.success() => return,
+                    Ok(status) => std::process::exit(status.code().unwrap_or(1)),
+                    Err(error) => eprintln!("native Wirefold transfer failed: {error}"),
+                }
+            }
+            Err(error) => eprintln!("{error}"),
+        }
+        std::process::exit(1);
+    }
     let mut ctx = 3usize;
     let mut algo = Algo::Minimal;
     let mut files = Vec::new();
@@ -57,4 +87,18 @@ fn main() {
     };
     let patch = difffold::unified::unified_with(&old, &new, &name, ctx, algo, kind, &mode);
     std::io::stdout().write_all(&patch).unwrap();
+}
+
+#[cfg(test)]
+mod binary_tests {
+    use super::binary_command;
+    #[test]
+    fn dispatch_is_explicit_and_does_not_change_text_modes() {
+        let args = |values: &[&str]| values.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
+        let good = args(&["--binary-pack","--wirefold-bin","/path/to/wirefold-inventory","old","new","out"]);
+        let (exe, op, files) = binary_command(&good).unwrap().unwrap();
+        assert_eq!((exe,op,files.len()),("/path/to/wirefold-inventory","delta-pack",3));
+        assert!(binary_command(&args(&["--binary-apply","old","out"])).unwrap().is_err());
+        assert!(binary_command(&args(&["--histogram","old","new"])).is_none());
+    }
 }
