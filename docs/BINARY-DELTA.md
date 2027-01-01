@@ -1,10 +1,8 @@
 # Native binary transfer
 
-The existing text/tree engines and their SPEC contracts are unchanged.
-Binary mode delegates to an explicitly configured native Wirefold inventory
-executable built with its optional FastCDC transfer feature. This avoids
-another chunker, another hash implementation, or an extra transitive crate
-dependency. A binary transfer is not a git unified patch.
+The text and tree engines retain their existing contracts. For binary
+operations choose a trusted native Wirefold inventory executable built
+with the optional fastcdc-transfer feature. Keep the base independently.
 
 ```sh
 dfdiff --binary-plan --wirefold-bin /path/to/wirefold-inventory FILE
@@ -12,17 +10,27 @@ dfdiff --binary-pack --wirefold-bin /path/to/wirefold-inventory BASE TARGET NEW_
 dfdiff --binary-apply --wirefold-bin /path/to/wirefold-inventory BASE DIR MANIFEST_PIN BASE_PIN TARGET_PIN OUT
 ```
 
-The executable is operator-selected trusted code; arguments are separate
-process arguments, never shell interpolation. Apply requires independent
-base, target and manifest digest pins, checks ordered extents and literal
-identities, and verifies the complete target before no-clobber publication
-in the upstream tool. No automatic application to a working tree,
-remote fetch, or delta chains. Preserve independent base retention.
+## Format and compatibility
 
-This is an opt-in binary copy/literal transfer path, not an RFC 3284
-VCDIFF encoder. Use a separately installed upstream Xdelta tool for
-interoperable VCDIFF where needed; do not treat two delta formats as
-interchangeable.
+Update readers before enabling WFD2 writers. The updated Wirefold #45
+defaults to WFD2 and accepts either format on apply. To write for older
+readers, choose v1. The optional pack selector overrides the inherited
+WIREFOLD_DELTA_FORMAT for this child only. Older executables may ignore
+the variable. Pin a compatible executable if format selection is required.
+
+```sh
+dfdiff --binary-pack --wirefold-format=v1 --wirefold-bin "$WF" BASE TARGET NEW_DIR
+dfdiff --binary-pack --wirefold-format=v2 --wirefold-bin "$WF" BASE TARGET NEW_DIR
+```
+
+V1 stores JSON plus addressed literal files. V2 stores one binary manifest
+with exact copies and inline literals, recurring edits, identity or a raw
+target. Wirefold chooses raw when a bounded program cannot save space.
+The largest v2 pack is the target size plus five bytes. This excludes the
+three independently trusted SHA-256 pins, which remain mandatory even for
+raw transfers. Pack prints the manifest digest. Authenticate it and obtain
+base and target digests from trusted metadata. Neither format implements
+VCDIFF or Git patches. No working tree changes or network access are needed.
 
 On Unix the transfer replaces the wrapper process, preserving stdout,
 stderr, the PID, exit codes and signals. Other platforms wait for the
@@ -31,17 +39,27 @@ successful hard link (for example if the caller cannot receive the pin).
 Check the destination against independent pins before deciding to retry.
 Never delete a racing writer's destination.
 
-## Native checks
+## Locked checks on a memory-limited host
 
 ```sh
 CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_CODEGEN_UNITS=512 \
-  cargo test --locked -j1 -p difffold --lib --bin dfdiff --test binary_process
-python3 ../wirefold/verification/transfer/contract.py target/debug/dfdiff /path/to/wirefold-inventory
+  cargo test --locked -j1 -p difffold --lib --tests
+CARGO_PROFILE_RELEASE_DEBUG=0 CARGO_INCREMENTAL=0 \
+  cargo --config profile.release.package.apeiron.opt-level=0 \
+  --config profile.release.package.apeiron.codegen-units=512 \
+  build --locked -j1 --release -p difffold --bin dfdiff
+python3 ../wirefold/verification/transfer/contract.py target/release/dfdiff "$WF"
 ```
 
-The targeted locked Linux build passed two library tests, one parser test
-and the Unix process test on Rust 1.101.0. The process test covers all
-three operations, exact argument boundaries, short argument lists,
-spawn failure, stderr, status 37 and SIGTERM. The second command passed
-against an isolated release build of the Wirefold inventory CLI. See
-webfold-ai/wirefold#45 for the paired workloads and build scope.
+The release override reduces compiler memory for Difffold's pinned Apeiron
+dependency. Binary dispatch execs the independently optimised Wirefold
+executable. The Unix process test covers the three commands, argument
+boundaries, format selection, short argument lists, spawn failure, stderr,
+status 37 and SIGTERM. See [Wirefold #45](https://github.com/webfold-ai/wirefold/pull/45)
+for the decoder, publication controls, paired timings and upstream checks.
+
+On Linux x86-64 with Rust 1.101.0 these commands passed 61 package
+tests, built the release dispatcher and exercised both actual Wirefold
+formats end to end. Explicit selection overrode a conflicting environment
+in both directions. No workspace-wide or optional parser test result
+is implied.

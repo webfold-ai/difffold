@@ -27,11 +27,33 @@ fn binary_command(args: &[String]) -> Option<Result<(&str, &str, &[String]), &'s
 
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
+    // An explicit pack-only selector lets operators roll out readers first.
+    // Leave all three existing argument vectors valid, including literal
+    // filenames that happen to look like options.
+    let mut format = None;
+    if args.first().is_some_and(|arg| arg == "--binary-pack")
+        && args
+            .get(1)
+            .is_some_and(|arg| arg.starts_with("--wirefold-format="))
+    {
+        let flag = args.remove(1);
+        match flag.as_str() {
+            "--wirefold-format=v1" => format = Some("v1"),
+            "--wirefold-format=v2" => format = Some("v2"),
+            _ => {
+                eprintln!("expected --wirefold-format=v1 or --wirefold-format=v2");
+                std::process::exit(1);
+            }
+        }
+    }
     if let Some(command) = binary_command(&args) {
         match command {
             Ok((executable, operation, rest)) => {
                 let mut child = std::process::Command::new(executable);
                 child.arg(operation).args(rest);
+                if let Some(version) = format {
+                    child.env("WIREFOLD_DELTA_FORMAT", version);
+                }
                 // Keep cancellation and the publication lifetime attached to
                 // the caller's PID. A killed wrapper must not orphan a writer.
                 #[cfg(unix)]

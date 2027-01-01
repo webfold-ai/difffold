@@ -51,6 +51,29 @@ fn binary_process_contract() {
         invoke("--binary-plan", &exe, &["x"]).status.signal(),
         Some(15)
     );
+    fs::write(&exe, "#!/bin/sh\necho \"$WIREFOLD_DELTA_FORMAT $@\"\n").unwrap();
+    for version in ["v1", "v2", "v3"] {
+        let result = Command::new(env!("CARGO_BIN_EXE_dfdiff"))
+            .args([
+                "--binary-pack",
+                &format!("--wirefold-format={version}"),
+                "--wirefold-bin",
+            ])
+            .arg(&exe)
+            .args(["old", "new", "dir"])
+            .output()
+            .unwrap();
+        if version == "v3" {
+            assert_eq!(result.status.code(), Some(1));
+            assert!(result.stdout.is_empty());
+        } else {
+            assert!(result.status.success());
+            assert_eq!(
+                result.stdout,
+                format!("{version} delta-pack old new dir\n").as_bytes()
+            );
+        }
+    }
     fs::remove_file(exe).unwrap();
     fs::remove_dir(dir).unwrap();
 }
