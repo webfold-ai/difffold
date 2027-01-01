@@ -63,3 +63,36 @@ tests, built the release dispatcher and exercised both actual Wirefold
 formats end to end. Explicit selection overrode a conflicting environment
 in both directions. No workspace-wide or optional parser test result
 is implied.
+
+## Replay proof and process witnesses
+
+Wirefold owns the decoder and checks the Aeneas-generated extent guard.
+Its verification/transfer/Replay.lean proves that accepted COPY and literal
+traces for the same base and decoded program agree byte for byte. The
+Difffold test exercises those boundaries through the actual CLI.
+
+```sh
+WIREFOLD_INVENTORY="$WF" CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0 \
+  CARGO_PROFILE_DEV_CODEGEN_UNITS=512 cargo test --locked -j1 -p difffold \
+  --test binary_refinement -- --ignored
+```
+
+The test requires a WFD2 reader and runs explicitly. A valid program
+copies the last source byte, emits a literal and finishes with an aligned
+copy ending exactly at both limits. Six rejected packets each have a
+correct independent manifest pin. They cover source and destination
+overruns, an empty span, a short output, a noncanonical integer and
+raw corruption. Each rejection checks the diagnostic and absence of
+output or staging files. These examples exercise the Rust implementation.
+The Lean trace model starts after parsing.
+
+[Wirefold proof record and dependency scope](https://github.com/webfold-ai/wirefold/blob/a4b6cead9f82f16aadf155f4f08e38c0374a5e51/verification/transfer/PROOF.md)
+
+To exercise an existing release pair without rebuilding either binary,
+provide absolute paths in DF and WF and run from the repository root.
+
+```sh
+CARGO_BIN_EXE_dfdiff="$DF" rustc --edition=2021 -D warnings --test \
+  tests/binary_refinement.rs -o /tmp/dfdiff-replay-test
+WIREFOLD_INVENTORY="$WF" /tmp/dfdiff-replay-test --ignored
+```
