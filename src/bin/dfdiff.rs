@@ -9,7 +9,9 @@ use std::io::Write;
 
 // The binary data path has a single owner: the explicitly configured native
 // Wirefold executable, using its pinned upstream FastCDC implementation.
-fn binary_command(args: &[String]) -> Option<Result<(&str, &str, &[String]), &'static str>> {
+type BinaryCommand<'a> = (&'a str, &'static str, &'a [String]);
+
+fn binary_command(args: &[String]) -> Option<Result<BinaryCommand<'_>, &'static str>> {
     let mode = args.first()?.as_str();
     let (operation, count) = match mode {
         "--binary-plan" => ("chunk-plan", 1),
