@@ -32,7 +32,7 @@ fn first_and_last_newline_copies_agree_with_the_real_functions() {
         let density = 1 + r.next() % 40;
         let t: Vec<u8> = (0..len)
             .map(|_| {
-                if r.next() % density == 0 {
+                if r.next().is_multiple_of(density) {
                     b'\n'
                 } else {
                     (r.next() % 255) as u8 | 1

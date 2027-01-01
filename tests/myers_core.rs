@@ -32,7 +32,7 @@ fn snake_copies_agree_with_the_real_functions() {
         // Sometimes make the lists share a long stretch so the runs are long.
         let mut a = ids(&mut r, n, alpha);
         let mut b = ids(&mut r, m, alpha);
-        if r.next() % 3 == 0 && n > 0 && m > 0 {
+        if r.next().is_multiple_of(3) && n > 0 && m > 0 {
             let k = (r.next() % (n.min(m) as u64 + 1)) as usize;
             let (ao, bo) = (
                 (r.next() % (n - k + 1) as u64) as usize,
@@ -72,7 +72,7 @@ fn line_helpers_copies_agree_with_the_real_functions() {
         let density = 1 + r.next() % 12;
         let t: Vec<u8> = (0..len)
             .map(|_| {
-                if r.next() % density == 0 {
+                if r.next().is_multiple_of(density) {
                     b'\n'
                 } else {
                     (r.next() % 3) as u8 + b'a'
@@ -98,7 +98,7 @@ fn line_helpers_copies_agree_with_the_real_functions() {
         let k = (r.next() % (len as u64 + 1)) as usize;
         let mut other: Vec<u8> = (0..(r.next() % 40) as usize)
             .map(|_| {
-                if r.next() % density == 0 {
+                if r.next().is_multiple_of(density) {
                     b'\n'
                 } else {
                     (r.next() % 3) as u8 + b'a'

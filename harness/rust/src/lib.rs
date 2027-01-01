@@ -224,7 +224,7 @@ impl<'a> Selkow<'a> {
         }
         let t = self.ticks.get() + 1;
         self.ticks.set(t);
-        if t % 1024 == 0 && Instant::now() >= self.deadline {
+        if t.is_multiple_of(1024) && Instant::now() >= self.deadline {
             self.timed_out.set(true);
         }
         if self.timed_out.get() {

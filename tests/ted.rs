@@ -62,7 +62,7 @@ fn random_tree(r: &mut Rng, budget: &mut i32, alpha: u64) -> T {
     *budget -= 1;
     let label = (r.next() % alpha) as u32;
     let mut kids = Vec::new();
-    while *budget > 0 && r.next() % 3 != 0 {
+    while *budget > 0 && !r.next().is_multiple_of(3) {
         kids.push(random_tree(r, budget, alpha));
     }
     T(label, kids)

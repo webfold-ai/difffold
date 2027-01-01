@@ -205,7 +205,7 @@ fn main() {
                 (
                     "disjoint",
                     render(&a, &b, &items, &hunks, &|h| {
-                        if h % 2 == 0 {
+                        if h.is_multiple_of(2) {
                             Pick::New
                         } else {
                             Pick::Old
