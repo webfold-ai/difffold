@@ -40,8 +40,9 @@ fn main() {
         match flag.as_str() {
             "--wirefold-format=v1" => format = Some("v1"),
             "--wirefold-format=v2" => format = Some("v2"),
+            "--wirefold-format=v3" => format = Some("v3"),
             _ => {
-                eprintln!("expected --wirefold-format=v1 or --wirefold-format=v2");
+                eprintln!("expected --wirefold-format=v1, v2 or v3");
                 std::process::exit(1);
             }
         }

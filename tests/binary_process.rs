@@ -52,7 +52,7 @@ fn binary_process_contract() {
         Some(15)
     );
     fs::write(&exe, "#!/bin/sh\necho \"$WIREFOLD_DELTA_FORMAT $@\"\n").unwrap();
-    for version in ["v1", "v2", "v3"] {
+    for version in ["v1", "v2", "v3", "v4"] {
         let result = Command::new(env!("CARGO_BIN_EXE_dfdiff"))
             .args([
                 "--binary-pack",
@@ -63,7 +63,7 @@ fn binary_process_contract() {
             .args(["old", "new", "dir"])
             .output()
             .unwrap();
-        if version == "v3" {
+        if version == "v4" {
             assert_eq!(result.status.code(), Some(1));
             assert!(result.stdout.is_empty());
         } else {

@@ -13,7 +13,7 @@ dfdiff --binary-apply --wirefold-bin /path/to/wirefold-inventory BASE DIR MANIFE
 ## Format and compatibility
 
 Update readers before enabling WFD2 writers. The updated Wirefold #45
-defaults to WFD2 and accepts either format on apply. To write for older
+defaults to WFD2 and accepts v1, WFD2 and WFD3 on apply. To write for older
 readers, choose v1. The optional pack selector overrides the inherited
 WIREFOLD_DELTA_FORMAT for this child only. Older executables may ignore
 the variable. Pin a compatible executable if format selection is required.
@@ -21,6 +21,7 @@ the variable. Pin a compatible executable if format selection is required.
 ```sh
 dfdiff --binary-pack --wirefold-format=v1 --wirefold-bin "$WF" BASE TARGET NEW_DIR
 dfdiff --binary-pack --wirefold-format=v2 --wirefold-bin "$WF" BASE TARGET NEW_DIR
+dfdiff --binary-pack --wirefold-format=v3 --wirefold-bin "$WF" BASE TARGET NEW_DIR
 ```
 
 V1 stores JSON plus addressed literal files. V2 stores one binary manifest
@@ -29,8 +30,15 @@ target. Wirefold chooses raw when a bounded program cannot save space.
 The largest v2 pack is the target size plus five bytes. This excludes the
 three independently trusted SHA-256 pins, which remain mandatory even for
 raw transfers. Pack prints the manifest digest. Authenticate it and obtain
-base and target digests from trusted metadata. Neither format implements
+base and target digests from trusted metadata. No mode implements
 VCDIFF or Git patches. No working tree changes or network access are needed.
+
+The opt-in v3 packer tries one Zstandard frame over the copy program
+or the target with the base as a raw prefix. It can emit an ordinary WFD2
+packet when compression does not save bytes. Upgrade all readers before
+using this selector. The CLI still takes three pins, which cost 195 bytes
+if transported as three newline-terminated lowercase hexadecimal strings.
+The benchmark counts all three. A signed envelope would add further bytes.
 
 On Unix the transfer replaces the wrapper process, preserving stdout,
 stderr, the PID, exit codes and signals. Other platforms wait for the
@@ -40,6 +48,18 @@ Check the destination against independent pins before deciding to retry.
 Never delete a racing writer's destination.
 
 ## Locked checks on a memory-limited host
+
+For dfdiff alone, omit the tree engine. This builds the same source for
+line diffs and all three binary commands. Normal builds keep trees enabled.
+The ts feature also enables trees. The worker is still a separate executable.
+
+```sh
+cargo build --locked --release -p difffold --no-default-features --bin dfdiff
+cargo test --locked --release -p difffold --no-default-features --bin dfdiff --test binary_process
+python3 ../wirefold/verification/transfer/dense.py target/release/dfdiff "$WF"
+```
+
+Use the default features for the full tree tests.
 
 ```sh
 CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_CODEGEN_UNITS=512 \
@@ -96,3 +116,14 @@ CARGO_BIN_EXE_dfdiff="$DF" rustc --edition=2021 -D warnings --test \
   tests/binary_refinement.rs -o /tmp/dfdiff-replay-test
 WIREFOLD_INVENTORY="$WF" /tmp/dfdiff-replay-test --ignored
 ```
+
+## Verification of v3 dispatch
+
+The standalone locked release passed the argument and process tests, the
+independently repinned replay witnesses and the v1 and v2 integration
+suite. The dense CLI suite checked 17 SHA-256 round trips, 54 invalid
+inputs and six dangling destination symlinks. The latter runs used a
+native worker built from the production transfer, inventory and reconcile
+sources with Cargo's locked dependency artifacts. See
+[Wirefold #45](https://github.com/webfold-ai/wirefold/pull/45) for the
+paired run, exact worker build scope and remaining proof boundaries.
