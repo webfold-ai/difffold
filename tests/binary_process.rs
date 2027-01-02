@@ -46,11 +46,26 @@ fn binary_process_contract() {
         assert_eq!(short.status.code(), Some(1));
         assert!(short.stdout.is_empty());
     }
-    fs::write(&exe, "#!/bin/sh\nkill -TERM $$\n").unwrap();
-    assert_eq!(
-        invoke("--binary-plan", &exe, &["x"]).status.signal(),
-        Some(15)
-    );
+    // The backend must inherit the dispatcher's PID. A parent that waits
+    // for a separate writer could leave that writer alive on cancellation.
+    fs::write(&exe, "#!/bin/sh\necho $\nkill -TERM $\n").unwrap();
+    for (mode, count) in [
+        ("--binary-plan", 1),
+        ("--binary-pack", 3),
+        ("--binary-apply", 6),
+    ] {
+        let child = Command::new(env!("CARGO_BIN_EXE_dfdiff"))
+            .args([mode, "--wirefold-bin"])
+            .arg(&exe)
+            .args(&files[..count])
+            .stdout(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        let pid = child.id();
+        let got = child.wait_with_output().unwrap();
+        assert_eq!(got.stdout, format!("{pid}\n").as_bytes());
+        assert_eq!(got.status.signal(), Some(15));
+    }
     fs::write(&exe, "#!/bin/sh\necho \"$WIREFOLD_DELTA_FORMAT $@\"\n").unwrap();
     for version in ["v1", "v2", "v3", "v4"] {
         let result = Command::new(env!("CARGO_BIN_EXE_dfdiff"))
