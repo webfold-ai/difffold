@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+source "$(dirname "$0")/../tools/ci-memory.sh" || exit 1
 # Stage 3 of the chain and the proofs over the extracted code.
 #   LEAN_WS=/path/to/aeneas/backends/lean-with-mathlib-cache ./check-kernel.sh Defs Trim ...
 # Needs: Lean 4.31.0 on PATH, a Lake workspace (a copy of Aeneas's backends/lean) where

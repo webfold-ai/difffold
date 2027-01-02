@@ -309,7 +309,7 @@ fn main() {
             .unwrap();
         }
         f.flush().unwrap();
-        if fi % 20 == 0 {
+        if fi.is_multiple_of(20) {
             eprintln!("fixture {}/{} {}", fi + 1, fixtures.len(), fx.id);
         }
     }

@@ -8,12 +8,15 @@ license = "Apache-2.0"
 publish = false
 
 [features]
+# Standalone dfdiff uses only lines and unified. Tree APIs stay enabled by default.
+default = ["trees"]
+trees = ["dep:apeiron"]
 # Real-parser benchmark against OmniDiff's fixture corpus. Off by default; the library has no
 # parser dependency.
-ts = ["dep:tree-sitter", "dep:tree-sitter-java", "dep:tree-sitter-go", "dep:tree-sitter-c", "dep:tree-sitter-python", "dep:tree-sitter-javascript", "dep:tree-sitter-typescript", "dep:tree-sitter-rust", "dep:serde_json"]
+ts = ["trees", "dep:tree-sitter", "dep:tree-sitter-java", "dep:tree-sitter-go", "dep:tree-sitter-c", "dep:tree-sitter-python", "dep:tree-sitter-javascript", "dep:tree-sitter-typescript", "dep:tree-sitter-rust", "dep:serde_json"]
 
 [dependencies]
-apeiron = { git = "https://github.com/webfold-ai/apeiron", rev = "1c3d4a1da565cde409f6f3cb343086aa6853eb9c" }
+apeiron = { optional = true, git = "https://github.com/webfold-ai/apeiron", rev = "1c3d4a1da565cde409f6f3cb343086aa6853eb9c" }
 tree-sitter = { version = "0.27", optional = true }
 tree-sitter-java = { version = "0.23", optional = true }
 tree-sitter-go = { version = "0.25", optional = true }
@@ -22,7 +25,7 @@ tree-sitter-python = { version = "0.25", optional = true }
 tree-sitter-javascript = { version = "0.25", optional = true }
 tree-sitter-typescript = { version = "0.23", optional = true }
 tree-sitter-rust = { version = "0.24", optional = true }
-serde_json = { version = "1", optional = true }
+serde_json = { version = "1.0.157", optional = true }
 
 [[bin]]
 name = "ablate"
@@ -64,3 +67,19 @@ required-features = ["ts"]
 name = "ted_map"
 path = "src/bin/ted_map.rs"
 required-features = ["ts"]
+
+[[test]]
+name = "boundaries"
+required-features = ["trees"]
+
+[[test]]
+name = "contracts"
+required-features = ["trees"]
+
+[[test]]
+name = "refine"
+required-features = ["trees"]
+
+[[test]]
+name = "ted"
+required-features = ["trees"]

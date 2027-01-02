@@ -140,7 +140,7 @@ pub fn cases() -> Vec<Case> {
             "scattered_edits",
             &lines(10_000, |i| format!("row {i}")),
             &lines(10_000, |i| {
-                if i % 97 == 0 {
+                if i.is_multiple_of(97) {
                     format!("ROW {i}")
                 } else {
                     format!("row {i}")

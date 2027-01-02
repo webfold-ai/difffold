@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+source "$(dirname "$0")/../tools/ci-memory.sh" || exit 1
 # Build all Difffold modules with plain `lean` (no Mathlib, no lake). Usage: source env.sh; ./build.sh
 set -euo pipefail
 cd "$(dirname "$0")"

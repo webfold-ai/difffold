@@ -21,7 +21,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install toolchain
-        run: rustup toolchain install 1.89.0 --profile minimal
+        run: bash tools/ci-memory.sh rustup toolchain install 1.89.0 --profile minimal
       - name: Check tag matches package version
         env:
           TAG_NAME: ${{ github.ref_name }}
@@ -29,7 +29,7 @@ jobs:
           PACKAGE_VERSION=$(sed -n 's/^version = "\([^"]*\)"$/\1/p' Cargo.toml | head -n 1)
           test "v${PACKAGE_VERSION}" = "${TAG_NAME}"
       - name: Build
-        run: cargo +1.89.0 build --release --locked -p difffold --bin dfdiff
+        run: bash tools/ci-memory.sh cargo +1.89.0 build --release --locked -p difffold --bin dfdiff
       - name: Package assets
         env:
           TAG_NAME: ${{ github.ref_name }}

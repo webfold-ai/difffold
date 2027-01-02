@@ -487,7 +487,7 @@ fn run(args: Vec<String>) {
             mem_rows.push((nm, held, mr, ml, brow, blin));
         }
         done += 1;
-        if done % 100 == 0 {
+        if done.is_multiple_of(100) {
             eprintln!("{done} fixtures");
         }
     }

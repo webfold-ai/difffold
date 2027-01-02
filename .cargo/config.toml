@@ -1,0 +1,9 @@
+
+# Keep the whole build in one scope. From the checkout, invoke
+# bash tools/ci-memory.sh cargo test --locked
+[build]
+jobs = 1
+rustc-wrapper = "tools/require-memory.sh"
+
+[target.'cfg(target_os = "linux")']
+runner = "tools/require-memory.sh"

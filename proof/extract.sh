@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+source "$(dirname "$0")/../tools/ci-memory.sh" || exit 1
 # Charon -> Aeneas extraction of the real src/kernel.rs, with the digest chain caretaker's proof
 # verifier requires (docs/agents/proof-verifier.md): the Aeneas input digest is the LLBC digest,
 # and the Lean stage input digest is the generated Lean digest.

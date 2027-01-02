@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+source "$(dirname "$0")/../tools/ci-memory.sh" || exit 1
 # Stage 3 for the Myers extraction: elaborate gen/lean-real/DifffoldReal.lean, then the proof files
 # named (Lines/<Name>.lean style, here Myers2/<Name>.lean) into build-myers/.
 #   LEAN_WS=/path/to/aeneas/backends/lean ./check-myers.sh [Name ...]

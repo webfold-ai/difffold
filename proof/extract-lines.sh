@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+source "$(dirname "$0")/../tools/ci-memory.sh" || exit 1
 # Charon -> Aeneas extraction of the pure cores of src/lines.rs and src/ted.rs.
 #   AENEAS_HOME=/path/to/unpacked/release ./extract-lines.sh
 # Outputs gen/difffold_lines.llbc, gen/lean-lines/DifffoldLines.lean, gen/difffold_ted.llbc,
