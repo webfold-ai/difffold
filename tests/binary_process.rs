@@ -48,7 +48,7 @@ fn binary_process_contract() {
     }
     // The backend must inherit the dispatcher's PID. A parent that waits
     // for a separate writer could leave that writer alive on cancellation.
-    fs::write(&exe, "#!/bin/sh\necho $\nkill -TERM $\n").unwrap();
+    fs::write(&exe, "#!/bin/sh\necho $$\nkill -TERM $$\n").unwrap();
     for (mode, count) in [
         ("--binary-plan", 1),
         ("--binary-pack", 3),
